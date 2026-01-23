@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Specify source files for Tailwind v4 content detection */
+@source "../index.html";
+@source "./**/*.{js,jsx,ts,tsx}";
+
+/* Theme Configuration for Tailwind v4 */
+@theme {
+  /* Brand Colors */
+  --color-primary-bright: #84BD00;
+  --color-primary-dark: #007B5F;
+  --color-secondary: #007B5F;
+  --color-accent: #00D67F;
+  --color-neutral: #A2AAAD;
+  --color-background: #0a0a0a;
+
+  /* Color Scales */
+  --color-primary-50: #f5fde8;
+  --color-primary-100: #e8fbc4;
+  --color-primary-200: #d4f793;
+  --color-primary-300: #b8ef54;
+  --color-primary-400: #9ce024;
+  --color-primary-500: #84BD00;
+  --color-primary-600: #6a9600;
+  --color-primary-700: #527208;
+  --color-primary-800: #435a0d;
+  --color-primary-900: #394c10;
+  --color-primary-950: #1d2a04;
+
+  --color-secondary-50: #ecfdf5;
+  --color-secondary-100: #d1fae4;
+  --color-secondary-200: #a7f3cd;
+  --color-secondary-300: #6de8af;
+  --color-secondary-400: #32d58d;
+  --color-secondary-500: #0dbb72;
+  --color-secondary-600: #007B5F;
+  --color-secondary-700: #02784d;
+  --color-secondary-800: #065f3f;
+  --color-secondary-900: #064e35;
+  --color-secondary-950: #022c1e;
+
+  --color-accent-50: #ecfff6;
+  --color-accent-100: #d2ffea;
+  --color-accent-200: #a8ffd6;
+  --color-accent-300: #66ffb8;
+  --color-accent-400: #00D67F;
+  --color-accent-500: #00c974;
+  --color-accent-600: #00a15c;
+  --color-accent-700: #007d4b;
+  --color-accent-800: #00633d;
+  --color-accent-900: #005234;
+  --color-accent-950: #002e1c;
+
+  /* Animation */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-gradient-shift: gradient-shift 8s ease infinite;
+  --animate-bounce-slow: bounce 3s infinite;
+
+  /* Font Family */
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(132, 189, 0, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(132, 189, 0, 0.8),
+                 0 0 60px rgba(132, 189, 0, 0.5);
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+}
+
+/* Base Styles */
+:root {
+  --primary-bright: #84BD00;
+  --primary-dark: #007B5F;
+  --accent: #00D67F;
+  --neutral: #A2AAAD;
+  --background: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #A2AAAD;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Content containers */
+main {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Standard container for consistent section layouts */
+.section-container {
+  width: 100%;
+  max-width: 80rem; /* 1280px - same as max-w-7xl for more breathing room */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Force full width and centering on section containers - fallback for Tailwind utility issues */
+section > div:first-child {
+  width: 100% !important;
+  max-width: 80rem !important; /* 1280px = max-w-7xl for more breathing room */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+@media (min-width: 640px) {
+  section > div:first-child {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  section > div:first-child {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  section > div:first-child {
+    padding-left: 4rem !important;
+    padding-right: 4rem !important;
+  }
+}
+
+/* Ensure grids and flex containers don't overflow */
+.grid,
+.flex {
+  max-width: 100%;
+}
+
+/* Fallback spacing for Tailwind utilities not generating */
+/* Grid gap fallbacks */
+.grid {
+  gap: 2rem; /* 32px = gap-8 default for more breathing room */
+}
+
+@media (min-width: 768px) {
+  .grid {
+    gap: 2.5rem; /* 40px = gap-10 for md screens */
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    gap: 3rem; /* 48px = gap-12 for lg screens */
+  }
+}
+
+/* Flex gap fallbacks */
+.flex {
+  gap: 1.25rem; /* 20px = gap-5 default */
+}
+
+/* Vertical spacing between major sections */
+section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  section {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* Space between section headings and content */
+section h2 {
+  margin-bottom: 1.5rem;
+}
+
+section h2 + p {
+  margin-bottom: 4rem;
+}
+
+/* Space between card grids and other content */
+.grid + * {
+  margin-top: 4rem;
+}
+
+* + .grid {
+  margin-top: 3rem;
+}
+
+/* Ensure glass cards have proper internal padding */
+[class*="glass"] {
+  padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  [class*="glass"] {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [class*="glass"] {
+    padding: 2.5rem;
+  }
+}
+
+/* Utility Classes */
+@utility glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  /* Padding removed - use Tailwind p-* classes instead for responsiveness */
+}
+
+@utility glass-nav {
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glow-text {
+  text-shadow: 0 0 20px rgba(132, 189, 0, 0.5),
+               0 0 40px rgba(132, 189, 0, 0.3),
+               0 0 60px rgba(132, 189, 0, 0.2);
+}
+
+@utility glow-box {
+  box-shadow: 0 0 20px rgba(132, 189, 0, 0.3),
+              0 0 40px rgba(132, 189, 0, 0.2);
+}
+
+@utility gradient-text {
+  background: linear-gradient(to right, #84BD00, #00D67F, #007B5F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility glow-number {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@utility particle {
+  animation: particle-float 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(132, 189, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(132, 189, 0, 0.5);
+}
+
+/* Selection */
+::selection {
+  background: rgba(132, 189, 0, 0.3);
+  color: #ffffff;
+}
+
+/* Background Orb */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.bg-orb-primary {
+  background: radial-gradient(circle, #84BD00 0%, transparent 70%);
+}
+
+.bg-orb-secondary {
+  background: radial-gradient(circle, #007B5F 0%, transparent 70%);
+}
+
+.bg-orb-accent {
+  background: radial-gradient(circle, #00D67F 0%, transparent 70%);
+}
+
+/* Focus States for Accessibility */
+:focus-visible {
+  outline: 2px solid #84BD00;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Animation delay utilities */
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+.animate-delay-700 {
+  animation-delay: 700ms;
+}
+.animate-delay-1000 {
+  animation-delay: 1000ms;
+}
