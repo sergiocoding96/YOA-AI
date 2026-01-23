@@ -46,11 +46,11 @@ const TransformationSection = () => {
   ];
 
   return (
-    <section id="transformation" className="relative py-20 sm:py-28 md:py-36 lg:py-40 overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section id="transformation" className="relative py-24 sm:py-32 md:py-40 lg:py-48 overflow-hidden">
+      <div className="w-full max-w-6xl mx-auto px-8 sm:px-12 lg:px-16">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-16 sm:mb-20 md:mb-24 lg:mb-28">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-8 px-2">
+        <AnimatedSection className="text-center mb-20 sm:mb-24 md:mb-28 lg:mb-32">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-8 sm:mb-10">
             The <span className="gradient-text">Transformation</span> Visualized
           </h2>
           <p className="text-lg sm:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed">
@@ -59,20 +59,20 @@ const TransformationSection = () => {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <GlassCard hover={false} className="p-6 sm:p-8 lg:p-10">
+          <GlassCard hover={false} padding="spacious">
             {/* Bar Chart */}
-            <div ref={ref} className="space-y-10 mb-14">
+            <div ref={ref} className="space-y-12 mb-16">
               {/* Before Bar */}
               <div>
-                <div className="flex justify-between items-center mb-4">
+                <div className="flex justify-between items-center mb-5">
                   <span className="text-sm sm:text-base font-medium text-neutral-400">
                     Current Capacity (Manual)
                   </span>
                   <span className="text-2xl sm:text-3xl font-bold text-neutral-400">100</span>
                 </div>
-                <div className="h-14 sm:h-16 bg-zinc-800/50 rounded-lg overflow-hidden relative">
+                <div className="h-16 sm:h-18 bg-zinc-800/50 rounded-xl overflow-hidden relative">
                   <div
-                    className="h-full rounded-lg transition-all duration-1000 ease-out flex items-center justify-end pr-4"
+                    className="h-full rounded-xl transition-all duration-1000 ease-out flex items-center justify-end pr-5"
                     style={{
                       width: `${barWidth.old}%`,
                       background: 'linear-gradient(90deg, #3f3f46 0%, #52525b 100%)'
@@ -87,15 +87,15 @@ const TransformationSection = () => {
 
               {/* After Bar */}
               <div>
-                <div className="flex justify-between items-center mb-4">
+                <div className="flex justify-between items-center mb-5">
                   <span className="text-sm sm:text-base font-medium text-primary-bright">
                     With Aegis Intelligence
                   </span>
                   <span className="text-2xl sm:text-3xl font-bold glow-text text-primary-bright">210+</span>
                 </div>
-                <div className="h-14 sm:h-16 bg-zinc-800/50 rounded-lg overflow-hidden relative">
+                <div className="h-16 sm:h-18 bg-zinc-800/50 rounded-xl overflow-hidden relative">
                   <div
-                    className="h-full rounded-lg transition-all duration-1000 ease-out flex items-center justify-end pr-4"
+                    className="h-full rounded-xl transition-all duration-1000 ease-out flex items-center justify-end pr-5"
                     style={{
                       width: `${barWidth.new}%`,
                       background: 'linear-gradient(90deg, #007B5F 0%, #84BD00 50%, #00D67F 100%)'
@@ -110,21 +110,21 @@ const TransformationSection = () => {
             </div>
 
             {/* Metrics Table */}
-            <div className="border-t border-white/[0.1] pt-10">
+            <div className="border-t border-white/[0.1] pt-12">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[500px]">
                   <thead>
                     <tr className="border-b border-white/[0.1]">
-                      <th className="text-left py-5 text-sm sm:text-base font-semibold text-neutral-400">
+                      <th className="text-left py-6 text-sm sm:text-base font-semibold text-neutral-400">
                         Metric
                       </th>
-                      <th className="text-center py-5 text-sm sm:text-base font-semibold text-neutral-400">
+                      <th className="text-center py-6 text-sm sm:text-base font-semibold text-neutral-400">
                         Before
                       </th>
-                      <th className="text-center py-5 text-sm sm:text-base font-semibold text-primary-bright">
+                      <th className="text-center py-6 text-sm sm:text-base font-semibold text-primary-bright">
                         With Aegis
                       </th>
-                      <th className="text-right py-5 text-sm sm:text-base font-semibold text-accent">
+                      <th className="text-right py-6 text-sm sm:text-base font-semibold text-accent">
                         Improvement
                       </th>
                     </tr>
@@ -135,12 +135,12 @@ const TransformationSection = () => {
                         key={i}
                         className="border-b border-white/[0.05] hover:bg-white/[0.02] transition-colors"
                       >
-                        <td className="py-5 text-sm sm:text-base text-zinc-300">{row.metric}</td>
-                        <td className="py-5 text-center text-sm sm:text-base text-neutral-400">{row.before}</td>
-                        <td className="py-5 text-center text-sm sm:text-base font-semibold text-primary-bright">
+                        <td className="py-6 text-sm sm:text-base text-zinc-300">{row.metric}</td>
+                        <td className="py-6 text-center text-sm sm:text-base text-neutral-400">{row.before}</td>
+                        <td className="py-6 text-center text-sm sm:text-base font-semibold text-primary-bright">
                           {row.after}
                         </td>
-                        <td className="py-5 text-right text-sm sm:text-base font-semibold text-accent">
+                        <td className="py-6 text-right text-sm sm:text-base font-semibold text-accent">
                           {row.improvement}
                         </td>
                       </tr>

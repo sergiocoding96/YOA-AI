@@ -37,23 +37,23 @@ const PricingSection = () => {
   };
 
   return (
-    <section id="pricing" className="relative py-20 sm:py-28 md:py-36 lg:py-40 overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section id="pricing" className="relative py-28 sm:py-36 md:py-44 lg:py-52 overflow-hidden">
+      <div className="w-full max-w-6xl mx-auto px-8 sm:px-12 lg:px-16">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-16 sm:mb-20 md:mb-24 lg:mb-28">
-          <span className="inline-block px-5 py-2 rounded-full text-sm font-medium mb-6 sm:mb-8 bg-accent/10 border border-accent/20 text-accent">
+        <AnimatedSection className="text-center mb-20 sm:mb-24 md:mb-28 lg:mb-32">
+          <span className="inline-block px-6 py-2.5 rounded-full text-sm font-medium mb-8 sm:mb-10 bg-accent/10 border border-accent/20 text-accent">
             Investment
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-8 px-2">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-8 sm:mb-10">
             Pricing & <span className="gradient-text">Packages</span>
           </h2>
-          <p className="text-lg sm:text-xl max-w-3xl mx-auto text-neutral-400 px-2 leading-relaxed">
+          <p className="text-lg sm:text-xl max-w-3xl mx-auto text-neutral-400 leading-relaxed">
             Choose the plan that fits your scale
           </p>
         </AnimatedSection>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-16 lg:mb-20">
+        <div className="grid md:grid-cols-3 gap-8 lg:gap-10 mb-20 lg:mb-24">
           {pricingTiers.map((tier, index) => {
             const colors = getColorClasses(tier.color, tier.highlighted);
 
@@ -61,6 +61,7 @@ const PricingSection = () => {
               <AnimatedSection key={tier.id} delay={0.2 + index * 0.1}>
                 <GlassCard
                   hover={false}
+                  padding="spacious"
                   className={`
                     relative h-full flex flex-col
                     ${tier.highlighted ? `border-2 ${colors.border}` : ''}
@@ -68,26 +69,26 @@ const PricingSection = () => {
                 >
                   {/* Badge */}
                   {tier.badge && (
-                    <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs font-semibold ${colors.badge}`}>
+                    <div className={`absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full text-xs font-semibold ${colors.badge}`}>
                       {tier.badge}
                     </div>
                   )}
 
                   {/* Tier Header */}
-                  <div className="mb-8">
-                    <div className={`text-sm sm:text-base font-medium mb-3 ${colors.text}`}>
+                  <div className="mb-10">
+                    <div className={`text-sm sm:text-base font-medium mb-4 ${colors.text}`}>
                       {tier.name}
                     </div>
-                    <div className="text-4xl sm:text-5xl font-bold text-white mb-2">{tier.price}</div>
+                    <div className="text-4xl sm:text-5xl font-bold text-white mb-3">{tier.price}</div>
                     <div className="text-sm sm:text-base text-neutral-400">{tier.priceNote}</div>
                   </div>
 
-                  <div className="h-px w-full bg-white/10 mb-8" />
+                  <div className="h-px w-full bg-white/10 mb-10" />
 
                   {/* Features */}
-                  <ul className="space-y-4 mb-10 flex-1">
+                  <ul className="space-y-5 mb-12 flex-1">
                     {tier.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-3 text-sm sm:text-base text-zinc-300">
+                      <li key={i} className="flex items-center gap-4 text-sm sm:text-base text-zinc-300">
                         <Check className={`w-5 h-5 shrink-0 ${colors.check}`} />
                         {feature}
                       </li>
@@ -97,7 +98,7 @@ const PricingSection = () => {
                   {/* CTA Button */}
                   <button
                     className={`
-                      w-full py-3.5 rounded-lg text-sm sm:text-base font-medium transition-all duration-300
+                      w-full py-4 rounded-xl text-sm sm:text-base font-medium transition-all duration-300
                       ${colors.button}
                       ${tier.cta.disabled ? 'opacity-50 cursor-not-allowed' : ''}
                     `}
@@ -113,21 +114,21 @@ const PricingSection = () => {
 
         {/* Feature Comparison Table */}
         <AnimatedSection delay={0.5}>
-          <GlassCard hover={false} className="overflow-x-auto p-6 sm:p-8 lg:p-10">
-            <h3 className="text-xl sm:text-2xl font-semibold mb-8">Feature Comparison</h3>
+          <GlassCard hover={false} padding="spacious" className="overflow-x-auto">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-10">Feature Comparison</h3>
             <table className="w-full min-w-[600px]">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="text-left py-5 text-sm sm:text-base font-semibold text-neutral-400">
+                  <th className="text-left py-6 text-sm sm:text-base font-semibold text-neutral-400">
                     Feature
                   </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-neutral-400">
+                  <th className="text-center py-6 text-sm sm:text-base font-semibold text-neutral-400">
                     Starter
                   </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-primary-bright">
+                  <th className="text-center py-6 text-sm sm:text-base font-semibold text-primary-bright">
                     Professional
                   </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-accent">
+                  <th className="text-center py-6 text-sm sm:text-base font-semibold text-accent">
                     Enterprise
                   </th>
                 </tr>
@@ -135,8 +136,8 @@ const PricingSection = () => {
               <tbody>
                 {featureComparison.map((row, i) => (
                   <tr key={i} className="border-b border-white/[0.05]">
-                    <td className="py-5 text-sm sm:text-base text-zinc-300">{row.feature}</td>
-                    <td className="py-5 text-center">
+                    <td className="py-6 text-sm sm:text-base text-zinc-300">{row.feature}</td>
+                    <td className="py-6 text-center">
                       {typeof row.starter === 'boolean' ? (
                         row.starter ? (
                           <Check className="w-5 h-5 mx-auto text-secondary" />
@@ -147,7 +148,7 @@ const PricingSection = () => {
                         <span className="text-sm sm:text-base text-neutral-400">{row.starter}</span>
                       )}
                     </td>
-                    <td className="py-5 text-center">
+                    <td className="py-6 text-center">
                       {typeof row.professional === 'boolean' ? (
                         row.professional ? (
                           <Check className="w-5 h-5 mx-auto text-primary-bright" />
@@ -160,7 +161,7 @@ const PricingSection = () => {
                         </span>
                       )}
                     </td>
-                    <td className="py-5 text-center">
+                    <td className="py-6 text-center">
                       {typeof row.enterprise === 'boolean' ? (
                         row.enterprise ? (
                           <Check className="w-5 h-5 mx-auto text-accent" />

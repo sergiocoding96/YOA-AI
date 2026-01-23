@@ -17,7 +17,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-20 pb-24 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-36 overflow-hidden"
     >
       {/* Animated Background */}
       <div className="absolute inset-0 gradient-bg" />
@@ -39,15 +39,15 @@ const HeroSection = () => {
         />
       </div>
 
-      <div className="relative w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center z-10">
+      <div className="relative w-full max-w-5xl mx-auto px-8 sm:px-12 lg:px-16 text-center z-10">
         {/* Winged YOA Logo */}
         <AnimatedSection direction="none" duration={0.8}>
-          <WingedYOALogo className="w-full max-w-lg mx-auto h-auto mb-10 sm:mb-12" />
+          <WingedYOALogo className="w-full max-w-md mx-auto h-auto mb-16 sm:mb-20" />
         </AnimatedSection>
 
         {/* Badge */}
         <AnimatedSection delay={0.2}>
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-xl mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-xl mb-14 sm:mb-16">
             <Sparkles className="w-5 h-5 text-primary-bright" />
             <span className="text-sm sm:text-base text-neutral-400">Powered by Aegis Intelligence</span>
           </div>
@@ -55,7 +55,7 @@ const HeroSection = () => {
 
         {/* Main Headline */}
         <AnimatedSection delay={0.4}>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 sm:mb-8 leading-[1.1] tracking-tight px-2">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-10 sm:mb-12 leading-[1.1] tracking-tight">
             Brokering, but with{' '}
             <span className="gradient-text">superpowers</span>
           </h1>
@@ -63,7 +63,7 @@ const HeroSection = () => {
 
         {/* Subheadline */}
         <AnimatedSection delay={0.6}>
-          <p className="text-lg sm:text-xl md:text-2xl max-w-4xl mx-auto mb-10 sm:mb-14 leading-relaxed text-neutral-400 px-2">
+          <p className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-14 sm:mb-16 leading-relaxed text-neutral-400">
             The <span className="text-white font-medium">Aegis Intelligence Knowledge Bank</span>. A custom-trained AI engine
             designed to automate proposals, analyze leads, and double claim capacity.
           </p>
@@ -78,7 +78,7 @@ const HeroSection = () => {
         </AnimatedSection>
 
         {/* Scroll Indicator */}
-        <div className="mt-16 sm:mt-20 flex flex-col items-center gap-3">
+        <div className="mt-20 sm:mt-28 flex flex-col items-center gap-4">
           <span className="text-xs sm:text-sm uppercase tracking-widest text-neutral-400">Scroll</span>
           <button
             onClick={scrollToNext}

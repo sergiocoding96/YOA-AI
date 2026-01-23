@@ -18,11 +18,11 @@ const CTASection = () => {
   };
 
   return (
-    <section id="cta" className="relative py-20 sm:py-28 md:py-36 lg:py-40 overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+    <section id="cta" className="relative py-28 sm:py-36 md:py-44 lg:py-52 overflow-hidden">
+      <div className="w-full max-w-5xl mx-auto px-8 sm:px-12 lg:px-16 text-center">
         {/* Background Glow */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[500px] md:w-[700px] h-40 sm:h-60 md:h-[350px] rounded-full pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 sm:w-[600px] md:w-[800px] h-48 sm:h-72 md:h-[400px] rounded-full pointer-events-none"
           style={{
             background: 'radial-gradient(ellipse, rgba(0,123,95,0.2) 0%, rgba(132,189,0,0.1) 50%, transparent 70%)',
             filter: 'blur(60px)'
@@ -31,20 +31,20 @@ const CTASection = () => {
 
         <div className="relative z-10">
           <AnimatedSection>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 sm:mb-8 leading-tight px-2">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-10 sm:mb-12 leading-tight">
               Ready to scale beyond{' '}
               <span className="gradient-text">human limits</span>?
             </h2>
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <p className="text-lg sm:text-xl md:text-2xl mb-10 sm:mb-12 md:mb-14 max-w-3xl mx-auto text-neutral-400 px-2 leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl mb-14 sm:mb-16 md:mb-18 max-w-3xl mx-auto text-neutral-400 leading-relaxed">
               The future of insurance broking isn't about working harder. It's about working smarter, with AI as your co-pilot.
             </p>
           </AnimatedSection>
 
           <AnimatedSection delay={0.4}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <GlowButton onClick={handleApprove}>
                 Approve the Aegis Build
                 <ArrowRight className="w-5 h-5" />

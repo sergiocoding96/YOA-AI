@@ -150,33 +150,33 @@ const ROICalculator = ({ className = '' }) => {
   ];
 
   return (
-    <div className={`glass-card p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden ${className}`}>
+    <div className={`glass-card p-8 sm:p-10 md:p-12 lg:p-16 overflow-hidden ${className}`}>
       {/* Header */}
-      <div className="flex items-center gap-4 mb-8 sm:mb-10 lg:mb-12">
-        <div className="w-14 h-14 rounded-xl bg-primary-bright/10 flex items-center justify-center flex-shrink-0">
-          <Calculator className="w-7 h-7 text-primary-bright" />
+      <div className="flex items-center gap-5 mb-10 sm:mb-12 lg:mb-14">
+        <div className="w-16 h-16 rounded-2xl bg-primary-bright/10 flex items-center justify-center flex-shrink-0">
+          <Calculator className="w-8 h-8 text-primary-bright" />
         </div>
         <div>
-          <h3 className="text-xl sm:text-2xl font-semibold text-white">ROI Calculator</h3>
-          <p className="text-sm sm:text-base text-neutral-400 mt-1">Estimate your potential returns with Aegis Intelligence</p>
+          <h3 className="text-2xl sm:text-3xl font-semibold text-white">ROI Calculator</h3>
+          <p className="text-base sm:text-lg text-neutral-400 mt-2">Estimate your potential returns with Aegis Intelligence</p>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 overflow-hidden">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 overflow-hidden">
         {/* Input Sliders */}
-        <div className="space-y-6 sm:space-y-8 min-w-0 w-full">
-          <h4 className="text-sm sm:text-base font-medium text-neutral-400 uppercase tracking-wider mb-6">
+        <div className="space-y-8 sm:space-y-10 min-w-0 w-full">
+          <h4 className="text-sm sm:text-base font-medium text-neutral-400 uppercase tracking-wider mb-8">
             Your Current Operations
           </h4>
 
           {sliders.map(({ key, label, min, max, step, icon: Icon, format }) => (
-            <div key={key} className="space-y-3 w-full">
-              <div className="flex items-center justify-between gap-3 w-full">
-                <label className="flex items-center gap-3 text-sm sm:text-base text-neutral-300 min-w-0 flex-1">
+            <div key={key} className="space-y-4 w-full">
+              <div className="flex items-center justify-between gap-4 w-full">
+                <label className="flex items-center gap-4 text-sm sm:text-base text-neutral-300 min-w-0 flex-1">
                   <Icon className="w-5 h-5 text-primary-bright/70 flex-shrink-0" />
                   <span className="truncate">{label}</span>
                 </label>
-                <span className="text-sm sm:text-base font-medium text-primary-bright flex-shrink-0 whitespace-nowrap">
+                <span className="text-base sm:text-lg font-medium text-primary-bright flex-shrink-0 whitespace-nowrap">
                   {format(inputs[key])}
                 </span>
               </div>
@@ -187,23 +187,23 @@ const ROICalculator = ({ className = '' }) => {
                 step={step}
                 value={inputs[key]}
                 onChange={(e) => handleChange(key, e.target.value)}
-                className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer
+                className="w-full h-2.5 bg-white/10 rounded-full appearance-none cursor-pointer
                   [&::-webkit-slider-thumb]:appearance-none
-                  [&::-webkit-slider-thumb]:w-4
-                  [&::-webkit-slider-thumb]:h-4
+                  [&::-webkit-slider-thumb]:w-5
+                  [&::-webkit-slider-thumb]:h-5
                   [&::-webkit-slider-thumb]:rounded-full
                   [&::-webkit-slider-thumb]:bg-primary-bright
                   [&::-webkit-slider-thumb]:cursor-pointer
                   [&::-webkit-slider-thumb]:transition-transform
                   [&::-webkit-slider-thumb]:hover:scale-110
-                  [&::-moz-range-thumb]:w-4
-                  [&::-moz-range-thumb]:h-4
+                  [&::-moz-range-thumb]:w-5
+                  [&::-moz-range-thumb]:h-5
                   [&::-moz-range-thumb]:rounded-full
                   [&::-moz-range-thumb]:bg-primary-bright
                   [&::-moz-range-thumb]:border-0
                   [&::-moz-range-thumb]:cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-neutral-500 w-full px-0.5">
+              <div className="flex justify-between text-xs sm:text-sm text-neutral-500 w-full px-1">
                 <span>{format(min)}</span>
                 <span>{format(max)}</span>
               </div>
@@ -212,72 +212,72 @@ const ROICalculator = ({ className = '' }) => {
         </div>
 
         {/* Results */}
-        <div className="space-y-8">
-          <h4 className="text-sm sm:text-base font-medium text-neutral-400 uppercase tracking-wider mb-6">
+        <div className="space-y-10">
+          <h4 className="text-sm sm:text-base font-medium text-neutral-400 uppercase tracking-wider mb-8">
             Projected Results with Aegis
           </h4>
 
           {/* Key Metrics Grid */}
-          <div className="grid grid-cols-2 gap-5 lg:gap-6">
-            <div className="bg-white/5 rounded-xl p-5 sm:p-6 border border-white/10">
-              <div className="flex items-center gap-2 mb-3">
+          <div className="grid grid-cols-2 gap-6 lg:gap-8">
+            <div className="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+              <div className="flex items-center gap-3 mb-4">
                 <TrendingUp className="w-5 h-5 text-primary-bright" />
                 <span className="text-xs sm:text-sm text-neutral-400">Monthly Claims</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-white">
                 {calculations.newMonthlyClaims}
               </div>
-              <div className="text-xs sm:text-sm text-primary-bright mt-1">
+              <div className="text-sm text-primary-bright mt-2">
                 +{calculations.newMonthlyClaims - calculations.currentMonthlyClaims} increase
               </div>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-5 sm:p-6 border border-white/10">
-              <div className="flex items-center gap-2 mb-3">
+            <div className="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+              <div className="flex items-center gap-3 mb-4">
                 <Zap className="w-5 h-5 text-primary-bright" />
                 <span className="text-xs sm:text-sm text-neutral-400">Proposal Time</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-white">
+              <div className="text-3xl sm:text-4xl font-bold text-white">
                 {calculations.newProposalTime} hrs
               </div>
-              <div className="text-xs sm:text-sm text-primary-bright mt-1">
+              <div className="text-sm text-primary-bright mt-2">
                 {Math.round((1 - calculations.newProposalTime / calculations.currentProposalHours) * 100)}% faster
               </div>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-5 sm:p-6 border border-white/10">
-              <div className="flex items-center gap-2 mb-3">
+            <div className="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+              <div className="flex items-center gap-3 mb-4">
                 <DollarSign className="w-5 h-5 text-accent" />
                 <span className="text-xs sm:text-sm text-neutral-400">Annual Value Increase</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-accent">
+              <div className="text-3xl sm:text-4xl font-bold text-accent">
                 {formatNaira(calculations.yearlyValueIncrease)}
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400 mt-1">
+              <div className="text-sm text-neutral-400 mt-2">
                 Additional revenue capacity
               </div>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-5 sm:p-6 border border-white/10">
-              <div className="flex items-center gap-2 mb-3">
+            <div className="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+              <div className="flex items-center gap-3 mb-4">
                 <Calculator className="w-5 h-5 text-accent" />
                 <span className="text-xs sm:text-sm text-neutral-400">ROI</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-accent">
+              <div className="text-3xl sm:text-4xl font-bold text-accent">
                 {calculations.roi}%
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400 mt-1">
+              <div className="text-sm text-neutral-400 mt-2">
                 ~{calculations.paybackMonths} month payback
               </div>
             </div>
           </div>
 
           {/* Value Comparison Chart */}
-          <div className="bg-white/5 rounded-xl p-5 sm:p-6 border border-white/10">
-            <h5 className="text-sm sm:text-base font-medium text-neutral-300 mb-5">
+          <div className="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+            <h5 className="text-base sm:text-lg font-medium text-neutral-300 mb-6">
               Annual Claims Value (₦ Millions)
             </h5>
-            <div className="h-52 sm:h-56">
+            <div className="h-56 sm:h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={valueChartData} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
@@ -288,10 +288,11 @@ const ROICalculator = ({ className = '' }) => {
                     contentStyle={{
                       backgroundColor: 'rgba(10,10,10,0.9)',
                       border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px'
+                      borderRadius: '12px',
+                      padding: '12px 16px'
                     }}
                   />
-                  <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                     {valueChartData.map((entry, index) => (
                       <Cell
                         key={`cell-${index}`}
@@ -305,29 +306,29 @@ const ROICalculator = ({ className = '' }) => {
           </div>
 
           {/* Payback Timeline */}
-          <div className="bg-gradient-to-r from-primary-dark/20 to-primary-bright/20 rounded-xl p-5 sm:p-6 border border-primary-bright/20">
-            <div className="flex items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-primary-dark/20 to-primary-bright/20 rounded-2xl p-6 sm:p-8 border border-primary-bright/20">
+            <div className="flex items-center justify-between gap-6">
               <div>
                 <div className="text-sm sm:text-base text-neutral-400">Estimated Payback Period</div>
-                <div className="text-xl sm:text-2xl font-bold text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-bold text-white mt-2">
                   {calculations.paybackMonths} {calculations.paybackMonths === 1 ? 'month' : 'months'}
                 </div>
               </div>
               <div className="text-right">
                 <div className="text-sm sm:text-base text-neutral-400">Total Annual Benefit</div>
-                <div className="text-xl sm:text-2xl font-bold text-primary-bright mt-1">
+                <div className="text-2xl sm:text-3xl font-bold text-primary-bright mt-2">
                   {formatNaira(calculations.totalAnnualBenefit)}
                 </div>
               </div>
             </div>
             {/* Progress bar */}
-            <div className="mt-5 h-2.5 bg-white/10 rounded-full overflow-hidden">
+            <div className="mt-6 h-3 bg-white/10 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-primary-dark to-primary-bright rounded-full transition-all duration-500"
                 style={{ width: `${Math.min((12 / calculations.paybackMonths) * 100, 100)}%` }}
               />
             </div>
-            <div className="flex justify-between mt-2 text-xs sm:text-sm text-neutral-500">
+            <div className="flex justify-between mt-3 text-xs sm:text-sm text-neutral-500">
               <span>Investment</span>
               <span>Break-even</span>
               <span>Year 1 Profit</span>
@@ -337,7 +338,7 @@ const ROICalculator = ({ className = '' }) => {
       </div>
 
       {/* Disclaimer */}
-      <p className="mt-8 text-xs sm:text-sm text-neutral-500 text-center">
+      <p className="mt-12 text-sm text-neutral-500 text-center">
         * Projections based on typical implementation results. Actual results may vary based on specific operational factors.
       </p>
     </div>
