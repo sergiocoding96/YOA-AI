@@ -1,17 +1,17 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { HomePage, OpportunitiesPage } from './pages';
+import HomePage from './pages/HomePage';
 
 /**
- * YOA Aegis Intelligence - Main App
- * React Router setup for multi-page navigation
+ * YOA Aegis Intelligence V2
+ * Sleek, interactive single-page experience
  */
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/opportunities" element={<OpportunitiesPage />} />
+        <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
   );
