@@ -1,59 +1,98 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { GlowButton, AnimatedSection } from '../components';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { useScrollReveal } from '../hooks';
 
 /**
- * CTA Section Component
- * Final call-to-action with glow background effect
+ * CTA Section - Apple-inspired closing call to action
+ * Full-width with subtle gradient background
  */
 const CTASection = () => {
+  const [contentRef, contentVisible] = useScrollReveal();
+
   const handleApprove = () => {
-    // In production, this would trigger a contact form or meeting scheduler
     window.open('mailto:hello@pedicelmarketing.com?subject=Aegis%20Intelligence%20Approval', '_blank');
   };
 
   const handleSchedule = () => {
-    // In production, this would open a Calendly or similar scheduler
     window.open('mailto:hello@pedicelmarketing.com?subject=Schedule%20Aegis%20Deep%20Dive', '_blank');
   };
 
   return (
-    <section id="cta" className="relative py-20 sm:py-28 md:py-36 lg:py-40 overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-        {/* Background Glow */}
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[500px] md:w-[700px] h-40 sm:h-60 md:h-[350px] rounded-full pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse, rgba(0,123,95,0.2) 0%, rgba(132,189,0,0.1) 50%, transparent 70%)',
-            filter: 'blur(60px)'
-          }}
-        />
+    <section id="cta" className="section-full relative overflow-hidden">
+      {/* Background gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(132, 189, 0, 0.1) 0%, transparent 50%)',
+        }}
+      />
 
-        <div className="relative z-10">
-          <AnimatedSection>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 sm:mb-8 leading-tight px-2">
-              Ready to scale beyond{' '}
-              <span className="gradient-text">human limits</span>?
-            </h2>
-          </AnimatedSection>
+      {/* Floating orbs */}
+      <div
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full animate-float"
+        style={{
+          background: 'radial-gradient(circle, rgba(132, 189, 0, 0.05) 0%, transparent 70%)',
+          filter: 'blur(80px)',
+        }}
+      />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full animate-float"
+        style={{
+          background: 'radial-gradient(circle, rgba(0, 214, 127, 0.05) 0%, transparent 70%)',
+          filter: 'blur(60px)',
+          animationDelay: '-3s',
+        }}
+      />
 
-          <AnimatedSection delay={0.2}>
-            <p className="text-lg sm:text-xl md:text-2xl mb-10 sm:mb-12 md:mb-14 max-w-3xl mx-auto text-neutral-400 px-2 leading-relaxed">
-              The future of insurance broking isn't about working harder. It's about working smarter, with AI as your co-pilot.
-            </p>
-          </AnimatedSection>
+      <div
+        ref={contentRef}
+        className={`reveal container-md text-center relative z-10 ${contentVisible ? 'visible' : ''}`}
+      >
+        {/* Icon */}
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 mb-8">
+          <Sparkles size={32} className="text-primary" />
+        </div>
 
-          <AnimatedSection delay={0.4}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-              <GlowButton onClick={handleApprove}>
-                Approve the Aegis Build
-                <ArrowRight className="w-5 h-5" />
-              </GlowButton>
-              <GlowButton variant="secondary" onClick={handleSchedule}>
-                Schedule Deep Dive
-              </GlowButton>
+        {/* Headline */}
+        <h2 className="text-display mb-6">
+          Ready to transform
+          <br />
+          <span className="text-gradient">your brokerage?</span>
+        </h2>
+
+        {/* Subtitle */}
+        <p className="text-body-lg text-muted max-w-lg mx-auto mb-12">
+          Join forward-thinking insurance brokers who are scaling their operations
+          with AI-powered intelligence.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onClick={handleApprove} className="btn-primary text-lg py-4 px-8">
+            Start Your Free Trial
+            <ArrowRight size={20} />
+          </button>
+          <button onClick={handleSchedule} className="btn-secondary text-lg py-4 px-8">
+            Schedule a Demo
+          </button>
+        </div>
+
+        {/* Trust indicators */}
+        <div className="mt-16 pt-8 border-t border-white/5">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span>No credit card required</span>
             </div>
-          </AnimatedSection>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span>14-day free trial</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span>Cancel anytime</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

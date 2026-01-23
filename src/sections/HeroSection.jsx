@@ -1,94 +1,127 @@
-import React from 'react';
-import { Sparkles, ChevronDown } from 'lucide-react';
-import { WingedYOALogo, GlowButton, Particles, AnimatedSection } from '../components';
+import React, { useEffect, useState } from 'react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
+import { useScrollReveal } from '../hooks';
 
 /**
- * Hero Section Component
- * Full-screen landing with animated logo and call to action
+ * Hero Section - Apple-inspired full-screen landing
+ * Clean typography, subtle animations, and clear hierarchy
  */
 const HeroSection = () => {
+  const [logoRef, logoVisible] = useScrollReveal({ threshold: 0.1 });
+  const [headlineRef, headlineVisible] = useScrollReveal({ threshold: 0.1 });
+  const [subtitleRef, subtitleVisible] = useScrollReveal({ threshold: 0.1 });
+  const [ctaRef, ctaVisible] = useScrollReveal({ threshold: 0.1 });
+
   const scrollToNext = () => {
-    const nextSection = document.getElementById('bottleneck');
+    const nextSection = document.getElementById('problem');
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-20 pb-24 overflow-hidden"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0 gradient-bg" />
+    <section id="hero" className="section-full relative overflow-hidden">
+      {/* Subtle gradient background */}
+      <div className="absolute inset-0 bg-gradient-radial opacity-50" />
 
-      {/* Background Glow Orbs - Hidden on mobile for performance */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ clipPath: 'inset(0)' }}>
-        <Particles />
-        <div
-          className="bg-orb bg-orb-primary absolute top-0 left-0 w-64 sm:w-96 md:w-[500px] h-64 sm:h-96 md:h-[500px] hidden sm:block"
-          style={{ transform: 'translate(-30%, -30%)' }}
-        />
-        <div
-          className="bg-orb bg-orb-secondary absolute top-1/3 right-0 w-48 sm:w-80 md:w-[400px] h-48 sm:h-80 md:h-[400px] hidden sm:block"
-          style={{ transform: 'translateX(30%)', animationDelay: '-5s' }}
-        />
-        <div
-          className="bg-orb bg-orb-accent absolute bottom-0 left-1/4 w-40 sm:w-64 md:w-[300px] h-40 sm:h-64 md:h-[300px] hidden sm:block"
-          style={{ transform: 'translateY(30%)', animationDelay: '-10s' }}
-        />
-      </div>
+      {/* Floating accent orb */}
+      <div
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full animate-float"
+        style={{
+          background: 'radial-gradient(circle, rgba(132, 189, 0, 0.08) 0%, transparent 70%)',
+          filter: 'blur(60px)',
+        }}
+      />
 
-      <div className="relative w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center z-10">
-        {/* Winged YOA Logo */}
-        <AnimatedSection direction="none" duration={0.8}>
-          <WingedYOALogo className="w-full max-w-lg mx-auto h-auto mb-10 sm:mb-12" />
-        </AnimatedSection>
-
-        {/* Badge */}
-        <AnimatedSection delay={0.2}>
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-xl mb-10 sm:mb-12">
-            <Sparkles className="w-5 h-5 text-primary-bright" />
-            <span className="text-sm sm:text-base text-neutral-400">Powered by Aegis Intelligence</span>
+      <div className="container-md text-center relative z-10">
+        {/* Brand Badge */}
+        <div
+          ref={logoRef}
+          className={`reveal ${logoVisible ? 'visible' : ''}`}
+        >
+          <div className="inline-flex items-center gap-3 mb-8">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+              <span className="text-primary font-bold text-xl">Y</span>
+            </div>
+            <div className="text-left">
+              <div className="text-sm font-semibold text-white">YOA Insurance Brokers</div>
+              <div className="text-xs text-gray-500">Powered by Aegis Intelligence</div>
+            </div>
           </div>
-        </AnimatedSection>
+        </div>
 
         {/* Main Headline */}
-        <AnimatedSection delay={0.4}>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 sm:mb-8 leading-[1.1] tracking-tight px-2">
-            Brokering, but with{' '}
-            <span className="gradient-text">superpowers</span>
+        <div
+          ref={headlineRef}
+          className={`reveal reveal-delay-1 ${headlineVisible ? 'visible' : ''}`}
+        >
+          <h1 className="text-hero mb-6">
+            Brokering,
+            <br />
+            <span className="text-gradient">but with superpowers.</span>
           </h1>
-        </AnimatedSection>
+        </div>
 
-        {/* Subheadline */}
-        <AnimatedSection delay={0.6}>
-          <p className="text-lg sm:text-xl md:text-2xl max-w-4xl mx-auto mb-10 sm:mb-14 leading-relaxed text-neutral-400 px-2">
-            The <span className="text-white font-medium">Aegis Intelligence Knowledge Bank</span>. A custom-trained AI engine
-            designed to automate proposals, analyze leads, and double claim capacity.
+        {/* Subtitle */}
+        <div
+          ref={subtitleRef}
+          className={`reveal reveal-delay-2 ${subtitleVisible ? 'visible' : ''}`}
+        >
+          <p className="text-body-lg text-muted max-w-xl mx-auto mb-12">
+            The Aegis Intelligence Knowledge Bank. A custom-trained AI engine
+            that doubles your claim capacity without adding headcount.
           </p>
-        </AnimatedSection>
+        </div>
 
-        {/* CTA Button */}
-        <AnimatedSection delay={0.8}>
-          <GlowButton onClick={scrollToNext}>
-            Experience the Future
-            <Sparkles className="w-5 h-5" />
-          </GlowButton>
-        </AnimatedSection>
-
-        {/* Scroll Indicator */}
-        <div className="mt-16 sm:mt-20 flex flex-col items-center gap-3">
-          <span className="text-xs sm:text-sm uppercase tracking-widest text-neutral-400">Scroll</span>
+        {/* CTA Buttons */}
+        <div
+          ref={ctaRef}
+          className={`reveal reveal-delay-3 ${ctaVisible ? 'visible' : ''} flex flex-col sm:flex-row items-center justify-center gap-4`}
+        >
           <button
             onClick={scrollToNext}
-            className="text-primary-bright animate-bounce focus:outline-none"
-            aria-label="Scroll to next section"
+            className="btn-primary"
           >
-            <ChevronDown className="w-6 h-6" />
+            See How It Works
+            <ArrowRight size={18} />
+          </button>
+          <button
+            onClick={() => document.getElementById('metrics')?.scrollIntoView({ behavior: 'smooth' })}
+            className="btn-secondary"
+          >
+            View Results
           </button>
         </div>
+
+        {/* Key Metric Highlight */}
+        <div className={`reveal reveal-delay-4 ${ctaVisible ? 'visible' : ''} mt-20`}>
+          <div className="inline-flex items-center gap-8 py-6 px-8 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary">210+</div>
+              <div className="text-xs text-gray-500 mt-1">Claims/Month</div>
+            </div>
+            <div className="w-px h-12 bg-white/10" />
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white">30min</div>
+              <div className="text-xs text-gray-500 mt-1">Proposal Time</div>
+            </div>
+            <div className="w-px h-12 bg-white/10" />
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white">24/7</div>
+              <div className="text-xs text-gray-500 mt-1">Availability</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <button
+        onClick={scrollToNext}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 hover:text-primary transition-colors"
+      >
+        <span className="text-xs uppercase tracking-widest">Scroll</span>
+        <ChevronDown size={20} className="animate-bounce" />
+      </button>
     </section>
   );
 };

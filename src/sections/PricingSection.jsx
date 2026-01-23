@@ -1,184 +1,167 @@
-import React from 'react';
-import { Check, X } from 'lucide-react';
-import { GlassCard, AnimatedSection } from '../components';
-import { pricingTiers, featureComparison } from '../data/pricing';
+import React, { useState } from 'react';
+import { Check, ArrowRight } from 'lucide-react';
+import { useScrollReveal } from '../hooks';
 
 /**
- * Pricing Section Component
- * Three-tier pricing with feature comparison table
+ * Pricing Section - Apple-inspired clean pricing cards
+ * Minimalist design with clear hierarchy
  */
 const PricingSection = () => {
-  const getColorClasses = (color, highlighted) => {
-    if (color === 'primary') {
-      return {
-        border: 'border-primary-bright',
-        text: 'text-primary-bright',
-        badge: 'bg-primary-bright text-black',
-        button: 'bg-primary-bright text-black hover:bg-primary-bright/90',
-        check: 'text-primary-bright'
-      };
-    }
-    if (color === 'accent') {
-      return {
-        border: 'border-accent/30',
-        text: 'text-accent',
-        badge: '',
-        button: 'border border-accent text-accent hover:bg-accent/10',
-        check: 'text-accent'
-      };
-    }
-    return {
-      border: 'border-white/10',
-      text: 'text-neutral-400',
-      badge: '',
-      button: 'border border-white/10 text-neutral-400 hover:bg-white/5',
-      check: 'text-secondary'
-    };
-  };
+  const [headerRef, headerVisible] = useScrollReveal();
+  const [cardsRef, cardsVisible] = useScrollReveal();
+
+  const plans = [
+    {
+      id: 'starter',
+      name: 'Starter',
+      price: 'Contact',
+      period: 'for pricing',
+      description: 'For small teams getting started with AI automation.',
+      features: [
+        'Up to 10 proposals/month',
+        'Basic Knowledge Bank',
+        'Email support',
+        'Standard analytics',
+        '1 user seat',
+      ],
+      cta: 'Get Started',
+      featured: false,
+    },
+    {
+      id: 'professional',
+      name: 'Professional',
+      price: 'Contact',
+      period: 'for pricing',
+      description: 'For scaling operations with advanced capabilities.',
+      features: [
+        'Up to 50 proposals/month',
+        'Full Knowledge Bank',
+        'Priority support',
+        'Advanced analytics',
+        '5 user seats',
+        'Custom integrations',
+        'Predictive lead scoring',
+      ],
+      cta: 'Start Free Trial',
+      featured: true,
+      badge: 'Most Popular',
+    },
+    {
+      id: 'enterprise',
+      name: 'Enterprise',
+      price: 'Custom',
+      period: 'pricing',
+      description: 'For full transformation with unlimited scale.',
+      features: [
+        'Unlimited proposals',
+        'Enterprise Knowledge Bank',
+        '24/7 dedicated support',
+        'Custom analytics dashboard',
+        'Unlimited users',
+        'API access',
+        'White-label options',
+        'Dedicated success manager',
+      ],
+      cta: 'Contact Sales',
+      featured: false,
+    },
+  ];
 
   return (
-    <section id="pricing" className="relative py-20 sm:py-28 md:py-36 lg:py-40 overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section id="pricing" className="section-auto">
+      {/* Background accent */}
+      <div className="absolute inset-0 bg-gradient-top pointer-events-none" />
+
+      <div className="container-lg relative z-10">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-16 sm:mb-20 md:mb-24 lg:mb-28">
-          <span className="inline-block px-5 py-2 rounded-full text-sm font-medium mb-6 sm:mb-8 bg-accent/10 border border-accent/20 text-accent">
-            Investment
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-8 px-2">
-            Pricing & <span className="gradient-text">Packages</span>
+        <div
+          ref={headerRef}
+          className={`reveal text-center mb-20 ${headerVisible ? 'visible' : ''}`}
+        >
+          <div className="badge mb-6">Pricing</div>
+          <h2 className="text-display mb-6">
+            Choose your
+            <br />
+            <span className="text-gradient">plan.</span>
           </h2>
-          <p className="text-lg sm:text-xl max-w-3xl mx-auto text-neutral-400 px-2 leading-relaxed">
-            Choose the plan that fits your scale
+          <p className="text-body-lg text-muted max-w-xl mx-auto">
+            Flexible options that scale with your business.
           </p>
-        </AnimatedSection>
-
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-16 lg:mb-20">
-          {pricingTiers.map((tier, index) => {
-            const colors = getColorClasses(tier.color, tier.highlighted);
-
-            return (
-              <AnimatedSection key={tier.id} delay={0.2 + index * 0.1}>
-                <GlassCard
-                  hover={false}
-                  className={`
-                    relative h-full flex flex-col
-                    ${tier.highlighted ? `border-2 ${colors.border}` : ''}
-                  `}
-                >
-                  {/* Badge */}
-                  {tier.badge && (
-                    <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs font-semibold ${colors.badge}`}>
-                      {tier.badge}
-                    </div>
-                  )}
-
-                  {/* Tier Header */}
-                  <div className="mb-8">
-                    <div className={`text-sm sm:text-base font-medium mb-3 ${colors.text}`}>
-                      {tier.name}
-                    </div>
-                    <div className="text-4xl sm:text-5xl font-bold text-white mb-2">{tier.price}</div>
-                    <div className="text-sm sm:text-base text-neutral-400">{tier.priceNote}</div>
-                  </div>
-
-                  <div className="h-px w-full bg-white/10 mb-8" />
-
-                  {/* Features */}
-                  <ul className="space-y-4 mb-10 flex-1">
-                    {tier.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-3 text-sm sm:text-base text-zinc-300">
-                        <Check className={`w-5 h-5 shrink-0 ${colors.check}`} />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA Button */}
-                  <button
-                    className={`
-                      w-full py-3.5 rounded-lg text-sm sm:text-base font-medium transition-all duration-300
-                      ${colors.button}
-                      ${tier.cta.disabled ? 'opacity-50 cursor-not-allowed' : ''}
-                    `}
-                    disabled={tier.cta.disabled}
-                  >
-                    {tier.cta.text}
-                  </button>
-                </GlassCard>
-              </AnimatedSection>
-            );
-          })}
         </div>
 
-        {/* Feature Comparison Table */}
-        <AnimatedSection delay={0.5}>
-          <GlassCard hover={false} className="overflow-x-auto p-6 sm:p-8 lg:p-10">
-            <h3 className="text-xl sm:text-2xl font-semibold mb-8">Feature Comparison</h3>
-            <table className="w-full min-w-[600px]">
-              <thead>
-                <tr className="border-b border-white/10">
-                  <th className="text-left py-5 text-sm sm:text-base font-semibold text-neutral-400">
-                    Feature
-                  </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-neutral-400">
-                    Starter
-                  </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-primary-bright">
-                    Professional
-                  </th>
-                  <th className="text-center py-5 text-sm sm:text-base font-semibold text-accent">
-                    Enterprise
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {featureComparison.map((row, i) => (
-                  <tr key={i} className="border-b border-white/[0.05]">
-                    <td className="py-5 text-sm sm:text-base text-zinc-300">{row.feature}</td>
-                    <td className="py-5 text-center">
-                      {typeof row.starter === 'boolean' ? (
-                        row.starter ? (
-                          <Check className="w-5 h-5 mx-auto text-secondary" />
-                        ) : (
-                          <X className="w-5 h-5 mx-auto text-zinc-600" />
-                        )
-                      ) : (
-                        <span className="text-sm sm:text-base text-neutral-400">{row.starter}</span>
-                      )}
-                    </td>
-                    <td className="py-5 text-center">
-                      {typeof row.professional === 'boolean' ? (
-                        row.professional ? (
-                          <Check className="w-5 h-5 mx-auto text-primary-bright" />
-                        ) : (
-                          <X className="w-5 h-5 mx-auto text-zinc-600" />
-                        )
-                      ) : (
-                        <span className="text-sm sm:text-base font-medium text-primary-bright">
-                          {row.professional}
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-5 text-center">
-                      {typeof row.enterprise === 'boolean' ? (
-                        row.enterprise ? (
-                          <Check className="w-5 h-5 mx-auto text-accent" />
-                        ) : (
-                          <X className="w-5 h-5 mx-auto text-zinc-600" />
-                        )
-                      ) : (
-                        <span className="text-sm sm:text-base font-medium text-accent">
-                          {row.enterprise}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
+        {/* Pricing Cards */}
+        <div
+          ref={cardsRef}
+          className={`reveal grid-3 items-stretch ${cardsVisible ? 'visible' : ''}`}
+        >
+          {plans.map((plan, index) => (
+            <div
+              key={plan.id}
+              className={`pricing-card relative flex flex-col ${plan.featured ? 'featured' : ''}`}
+              style={{ transitionDelay: `${index * 0.1}s` }}
+            >
+              {/* Badge */}
+              {plan.badge && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="badge">{plan.badge}</span>
+                </div>
+              )}
+
+              {/* Plan Header */}
+              <div className="mb-6">
+                <h3 className={`text-sm font-medium mb-2 ${plan.featured ? 'text-primary' : 'text-gray-400'}`}>
+                  {plan.name}
+                </h3>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-4xl font-bold text-white">{plan.price}</span>
+                  <span className="text-sm text-gray-500">{plan.period}</span>
+                </div>
+                <p className="text-sm text-gray-500 mt-3">
+                  {plan.description}
+                </p>
+              </div>
+
+              {/* Divider */}
+              <div className="h-px bg-white/5 mb-6" />
+
+              {/* Features */}
+              <ul className="space-y-3 flex-1 mb-8">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Check
+                      size={16}
+                      className={`mt-0.5 flex-shrink-0 ${plan.featured ? 'text-primary' : 'text-gray-500'}`}
+                    />
+                    <span className="text-sm text-gray-300">{feature}</span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </GlassCard>
-        </AnimatedSection>
+              </ul>
+
+              {/* CTA Button */}
+              <button
+                className={`
+                  w-full py-3 rounded-full text-sm font-medium
+                  flex items-center justify-center gap-2
+                  transition-all duration-300
+                  ${plan.featured
+                    ? 'btn-primary'
+                    : 'bg-white/5 text-white hover:bg-white/10'
+                  }
+                `}
+              >
+                {plan.cta}
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Note */}
+        <div className={`reveal reveal-delay-3 ${cardsVisible ? 'visible' : ''} text-center mt-12`}>
+          <p className="text-sm text-gray-500">
+            All plans include a 14-day free trial. No credit card required.
+          </p>
+        </div>
       </div>
     </section>
   );

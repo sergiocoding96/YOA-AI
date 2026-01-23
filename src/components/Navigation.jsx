@@ -1,30 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Shield, Menu, X } from 'lucide-react';
-import { YOALogo } from './YOALogo';
+import { Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 /**
- * Navigation Component
- * Fixed glassmorphic navigation with mobile menu support
+ * Navigation Component - Apple-inspired minimal design
+ * Clean, minimal navigation with smooth transitions
  */
-const Navigation = ({ navItems = [], activeSection = '' }) => {
+const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+
+  const navItems = [
+    { id: 'problem', label: 'Problem' },
+    { id: 'solution', label: 'Solution' },
+    { id: 'metrics', label: 'Results' },
+    { id: 'pricing', label: 'Pricing' },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -34,96 +34,112 @@ const Navigation = ({ navItems = [], activeSection = '' }) => {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <nav
-      className={`
-        fixed top-0 left-0 right-0 z-50 py-3 sm:py-4
-        transition-all duration-300
-        ${isScrolled ? 'glass-nav shadow-lg' : 'bg-transparent'}
-      `}
-    >
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="shrink-0">
-          <YOALogo className="h-10 w-auto" />
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`
-                text-sm font-medium transition-colors duration-200
-                ${activeSection === item.id
-                  ? 'text-primary-bright'
-                  : 'text-neutral-400 hover:text-white'}
-              `}
-            >
-              {item.label}
-            </button>
-          ))}
-          <Link
-            to="/opportunities"
-            className="text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-200"
+    <>
+      <nav
+        className={`
+          nav-sticky
+          ${isScrolled ? 'bg-black/80' : 'bg-transparent border-transparent'}
+        `}
+      >
+        <div className="container-lg flex items-center justify-between">
+          {/* Logo */}
+          <button
+            onClick={scrollToTop}
+            className="flex items-center gap-3 group"
           >
-            Opportunities
-          </Link>
-        </div>
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-black font-bold text-sm">Y</span>
+            </div>
+            <span className="text-white font-semibold hidden sm:block group-hover:text-primary transition-colors">
+              YOA Insurance
+            </span>
+          </button>
 
-        {/* Aegis Badge */}
-        <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-xl">
-          <Shield className="w-4 h-4 text-primary-bright" />
-          <span className="text-sm text-neutral-400">Aegis Intelligence</span>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
-          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-        >
-          {isMobileMenuOpen ? (
-            <X className="w-6 h-6" />
-          ) : (
-            <Menu className="w-6 h-6" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 glass-nav border-t border-white/10">
-          <div className="px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`
-                  block w-full text-left py-2 text-sm font-medium transition-colors
-                  ${activeSection === item.id
-                    ? 'text-primary-bright'
-                    : 'text-neutral-400 hover:text-white'}
-                `}
+                className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
               >
                 {item.label}
               </button>
             ))}
-            <Link
-              to="/opportunities"
-              className="block w-full text-left py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+          </div>
+
+          {/* CTA Button */}
+          <div className="hidden md:block">
+            <button
+              onClick={() => scrollToSection('cta')}
+              className="btn-primary text-sm py-2.5 px-5"
             >
-              Opportunities
-            </Link>
-            <div className="flex items-center gap-2 pt-4 border-t border-white/10">
-              <Shield className="w-4 h-4 text-primary-bright" />
-              <span className="text-sm text-neutral-400">Aegis Intelligence</span>
-            </div>
+              Get Started
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-white hover:text-primary transition-colors"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={`
+          fixed inset-0 z-50 bg-black/95 backdrop-blur-xl
+          transition-all duration-300 ease-out
+          ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}
+          md:hidden
+        `}
+      >
+        <div className="flex flex-col h-full pt-20 px-6">
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="absolute top-4 right-4 p-2 text-white"
+            aria-label="Close menu"
+          >
+            <X size={28} />
+          </button>
+
+          <div className="flex flex-col gap-2 mt-8">
+            {navItems.map((item, index) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-2xl font-medium text-white py-4 text-left hover:text-primary transition-colors"
+                style={{
+                  opacity: isMobileMenuOpen ? 1 : 0,
+                  transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(20px)',
+                  transition: `all 0.3s ease ${index * 0.1}s`
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-auto pb-12">
+            <button
+              onClick={() => scrollToSection('cta')}
+              className="btn-primary w-full text-lg py-4"
+            >
+              Get Started
+            </button>
           </div>
         </div>
-      )}
-    </nav>
+      </div>
+    </>
   );
 };
 

@@ -1,76 +1,89 @@
-import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Navigation,
-  ScrollProgress,
-  BackToTop,
-  Particles
-} from '../components';
+import React, { useEffect, useState } from 'react';
+import { Navigation } from '../components';
+import { useScrollProgress } from '../hooks';
 import {
   HeroSection,
-  BottleneckSection,
-  TransformationSection,
-  ThreePillarsSection,
-  ROISection,
-  WorkflowsSection,
+  ProblemSection,
+  SolutionSection,
+  MetricsSection,
   PricingSection,
-  HowItWorksSection,
   CTASection,
   Footer
 } from '../sections';
 
 /**
- * HomePage Component
- * Main landing page assembling all sections
+ * HomePage - V3 Apple-inspired design
+ * Clean, minimal layout with scroll-triggered animations
  */
 const HomePage = () => {
-  const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'bottleneck', label: 'Problem' },
-    { id: 'transformation', label: 'Results' },
-    { id: 'pillars', label: 'Solution' },
-    { id: 'roi', label: 'ROI' },
-    { id: 'workflows', label: 'Workflows' },
-    { id: 'pricing', label: 'Pricing' },
-    { id: 'how-it-works', label: 'Process' },
-    { id: 'cta', label: 'Get Started' }
-  ];
+  const scrollProgress = useScrollProgress();
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 500);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen bg-background text-white"
+    <div className="min-h-screen bg-black text-white">
+      {/* Scroll Progress Bar */}
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
+      />
+
+      {/* Navigation */}
+      <Navigation />
+
+      {/* Main Content */}
+      <main>
+        <HeroSection />
+        <ProblemSection />
+        <SolutionSection />
+        <MetricsSection />
+        <PricingSection />
+        <CTASection />
+      </main>
+
+      {/* Footer */}
+      <Footer />
+
+      {/* Back to Top Button */}
+      <button
+        onClick={scrollToTop}
+        className={`
+          fixed bottom-8 right-8 z-50
+          w-12 h-12 rounded-full
+          bg-white/5 border border-white/10
+          flex items-center justify-center
+          text-white hover:text-primary hover:border-primary/30
+          transition-all duration-300
+          ${showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}
+        `}
+        aria-label="Back to top"
       >
-        {/* Background Elements */}
-        <Particles />
-
-        {/* Fixed Navigation */}
-        <ScrollProgress />
-        <Navigation navItems={navItems} />
-
-        {/* Main Content */}
-        <main>
-          <HeroSection />
-          <BottleneckSection />
-          <TransformationSection />
-          <ThreePillarsSection />
-          <ROISection />
-          <WorkflowsSection />
-          <PricingSection />
-          <HowItWorksSection />
-          <CTASection />
-        </main>
-
-        {/* Footer */}
-        <Footer />
-
-        {/* Back to Top Button */}
-        <BackToTop />
-      </motion.div>
-    </AnimatePresence>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
+    </div>
   );
 };
 
