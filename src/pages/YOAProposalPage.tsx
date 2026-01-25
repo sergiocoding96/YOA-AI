@@ -1,9 +1,9 @@
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { CaseStudySection, WorkflowComparison } from '@/components/case-study'
+import { WorkflowComparison } from '@/components/case-study'
 import { Section, GlassCard } from '@/components/shared'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, CheckCircle, Clock, FileText } from 'lucide-react'
+import { ArrowLeft, FileText } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export function YOAProposalPage() {
@@ -24,51 +24,10 @@ export function YOAProposalPage() {
           </Link>
         </Section>
 
-        {/* Page Header */}
+        {/* Interactive Workflow Comparison - Main Content */}
         <Section className="py-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl"
-          >
-            <span
-              className="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4"
-              style={{
-                backgroundColor: 'rgba(132, 189, 0, 0.1)',
-                border: '1px solid rgba(132, 189, 0, 0.3)',
-                color: 'var(--yoa-bright-green)',
-              }}
-            >
-              Proposal for YOA Insurance Brokers
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Claims Knowledge Assistant
-            </h1>
-            <p className="text-lg mb-6" style={{ color: 'var(--yoa-cool-gray)' }}>
-              A custom AI solution to eliminate knowledge bottlenecks, reduce senior staff interruptions,
-              and accelerate claims processing across your organization.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--yoa-cool-gray)' }}>
-                <Clock className="w-4 h-4" style={{ color: 'var(--yoa-bright-green)' }} />
-                10-15 weeks implementation
-              </div>
-              <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--yoa-cool-gray)' }}>
-                <CheckCircle className="w-4 h-4" style={{ color: 'var(--yoa-bright-green)' }} />
-                Tailored to YOA workflows
-              </div>
-            </div>
-          </motion.div>
-        </Section>
-
-        {/* Interactive Workflow Comparison */}
-        <Section className="py-12">
           <WorkflowComparison />
         </Section>
-
-        {/* YOA Case Study Content */}
-        <CaseStudySection />
 
         {/* CTA to Schedule Call */}
         <Section className="py-16">
