@@ -22,7 +22,7 @@ interface CaseStudy {
   subtitle: string
   description: string
   type: string
-  status: 'completed' | 'in-progress' | 'proposal'
+  badges: { label: string; color: 'green' | 'accent' | 'purple' }[]
   features: string[]
   icon: React.ReactNode
   link?: {
@@ -41,16 +41,16 @@ const caseStudies: CaseStudy[] = [
   {
     id: 'leo-ai',
     title: 'Leo AI Agent',
-    subtitle: 'Operations Agent for Insurance Teams',
+    subtitle: 'Operations Agent for Food Distribution',
     description:
-      'Leo is an operations agent purpose-built for insurance teams. It handles complex policy queries, verifies coverage details in seconds, and supports claims processing workflows. Designed to free up senior staff time by answering the questions that interrupt their day.',
+      'Leo is an operations agent purpose-built for food importers and distributors. It automates invoice processing, captures orders via WhatsApp/Telegram, provides on-demand business intelligence, and delivers deep analytics on customer behavior and seasonal patterns.',
     type: 'AI Operations Agent',
-    status: 'in-progress',
+    badges: [{ label: 'AI Agent', color: 'green' }],
     features: [
-      'Instant policy coverage verification',
-      'Claims documentation guidance',
-      'Natural language query interface',
-      'Senior staff time recovery',
+      'Automatic invoice extraction & processing',
+      'Order capture via WhatsApp/Telegram',
+      'On-demand BI with natural language queries',
+      'Pattern detection & demand prediction',
     ],
     icon: <Brain className="w-6 h-6" />,
     link: {
@@ -67,7 +67,7 @@ const caseStudies: CaseStudy[] = [
     description:
       'A specialized tool designed in collaboration with sports psychologists to help competitive tennis players develop healthier attribution patterns. Athletes learn to attribute wins and losses to controllable factors, building mental resilience and reducing performance anxiety.',
     type: 'Sports Psychology Tool',
-    status: 'in-progress',
+    badges: [{ label: 'Tool Development', color: 'accent' }],
     features: [
       'Pre/post-match attribution exercises',
       'Personalized mental skills training',
@@ -80,6 +80,7 @@ const caseStudies: CaseStudy[] = [
       url: 'https://github.com/sergiocoding96/tennis-attribution-trainer',
       label: 'View Repository',
     },
+    hasVideo: true,
   },
   {
     id: 'tennis-academy',
@@ -88,7 +89,10 @@ const caseStudies: CaseStudy[] = [
     description:
       'Complete digital transformation for an international tennis academy. We mapped all operational workflows, designed a custom platform architecture that increased productivity by 40%, and delivered hands-on AI training to coaching staff — enabling 3x efficiency in off-court tasks.',
     type: 'Digital Transformation',
-    status: 'in-progress',
+    badges: [
+      { label: 'Tool Development', color: 'accent' },
+      { label: 'AI Training', color: 'purple' },
+    ],
     features: [
       'End-to-end process mapping of academy workflows',
       'Custom platform & automation (+40% productivity)',
@@ -96,6 +100,7 @@ const caseStudies: CaseStudy[] = [
       'Non-technical staff now creating AI tools independently',
     ],
     icon: <GraduationCap className="w-6 h-6" />,
+    hasVideo: true,
     exampleLink: {
       url: 'https://claude.ai/public/artifacts/97aedb62-4313-4411-afcf-9bec7a92cdc4',
       label: 'See example created by trained staff',
@@ -103,37 +108,40 @@ const caseStudies: CaseStudy[] = [
   },
 ]
 
-function StatusBadge({ status }: { status: CaseStudy['status'] }) {
-  const config = {
-    completed: {
-      label: 'Completed',
+function BadgeList({ badges }: { badges: CaseStudy['badges'] }) {
+  const colorConfig = {
+    green: {
       bg: 'rgba(132, 189, 0, 0.15)',
       border: 'rgba(132, 189, 0, 0.3)',
       color: 'var(--yoa-bright-green)',
     },
-    'in-progress': {
-      label: 'In Progress',
+    accent: {
       bg: 'rgba(0, 168, 107, 0.15)',
       border: 'rgba(0, 168, 107, 0.3)',
       color: 'var(--yoa-accent)',
     },
-    proposal: {
-      label: 'Proposal',
-      bg: 'rgba(162, 170, 173, 0.15)',
-      border: 'rgba(162, 170, 173, 0.3)',
-      color: 'var(--yoa-cool-gray)',
+    purple: {
+      bg: 'rgba(139, 92, 246, 0.15)',
+      border: 'rgba(139, 92, 246, 0.3)',
+      color: '#a78bfa',
     },
   }
 
-  const { label, bg, border, color } = config[status]
-
   return (
-    <span
-      className="inline-block px-3 py-1 rounded-full text-xs font-medium"
-      style={{ backgroundColor: bg, border: `1px solid ${border}`, color }}
-    >
-      {label}
-    </span>
+    <div className="flex flex-wrap gap-2">
+      {badges.map((badge, i) => {
+        const { bg, border, color } = colorConfig[badge.color]
+        return (
+          <span
+            key={i}
+            className="inline-block px-3 py-1 rounded-full text-xs font-medium"
+            style={{ backgroundColor: bg, border: `1px solid ${border}`, color }}
+          >
+            {badge.label}
+          </span>
+        )
+      })}
+    </div>
   )
 }
 
@@ -166,7 +174,7 @@ function CaseStudyDetail({ study, index }: { study: CaseStudy; index: number }) 
                 </p>
               </div>
             </div>
-            <StatusBadge status={study.status} />
+            <BadgeList badges={study.badges} />
           </div>
 
           {/* Type Badge */}
@@ -312,7 +320,7 @@ export function CaseStudiesPage() {
         </Section>
 
         {/* Page Header */}
-        <Section className="py-8">
+        <Section className="py-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -340,13 +348,13 @@ export function CaseStudiesPage() {
         </Section>
 
         {/* Process Overview */}
-        <Section className="py-8">
+        <Section className="py-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="flex flex-wrap justify-center gap-4 mb-12"
+            className="flex flex-wrap justify-center gap-4 mb-6"
           >
             {[
               { icon: <Map className="w-4 h-4" />, label: 'Process Mapping' },
@@ -371,7 +379,7 @@ export function CaseStudiesPage() {
         </Section>
 
         {/* Case Studies Grid */}
-        <Section className="py-8">
+        <Section className="py-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseStudies.map((study, index) => (
               <CaseStudyDetail key={study.id} study={study} index={index} />
@@ -380,7 +388,7 @@ export function CaseStudiesPage() {
         </Section>
 
         {/* YOA Proposal CTA */}
-        <Section className="py-16">
+        <Section className="py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -409,35 +417,6 @@ export function CaseStudiesPage() {
           </motion.div>
         </Section>
 
-        {/* Contact CTA */}
-        <Section className="py-16">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Have a project in mind?
-            </h2>
-            <p className="text-lg mb-8" style={{ color: 'var(--yoa-cool-gray)' }}>
-              Let's discuss how we can help your team adopt AI effectively.
-            </p>
-            <a
-              href="https://calendly.com/pedicel-marketing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, var(--yoa-dark-green), var(--yoa-accent))',
-                color: 'white',
-              }}
-            >
-              Schedule a Discovery Call
-            </a>
-          </motion.div>
-        </Section>
       </main>
 
       <Footer />

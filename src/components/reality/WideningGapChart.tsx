@@ -105,8 +105,38 @@ export function WideningGapChart({ className = '' }: WideningGapChartProps) {
     return path
   }
 
+  // Generate fill path between the two lines
+  const generateFillPath = (progress: number) => {
+    const visiblePoints = Math.ceil(chartData.leaders.length * progress)
+    if (visiblePoints < 2) return ''
+
+    let path = ''
+
+    // Draw leaders line from left to right
+    for (let i = 0; i < visiblePoints; i++) {
+      const x = getX(i)
+      const y = getY(chartData.leaders[i])
+      if (i === 0) {
+        path += `M ${x} ${y}`
+      } else {
+        path += ` L ${x} ${y}`
+      }
+    }
+
+    // Draw laggards line from right to left (reversed)
+    for (let i = visiblePoints - 1; i >= 0; i--) {
+      const x = getX(i)
+      const y = getY(chartData.laggards[i])
+      path += ` L ${x} ${y}`
+    }
+
+    path += ' Z'
+    return path
+  }
+
   const leadersPath = generatePath(chartData.leaders, animationProgress)
   const laggardsPath = generatePath(chartData.laggards, animationProgress)
+  const fillPath = generateFillPath(animationProgress)
 
   return (
     <div ref={containerRef} className={className}>
@@ -172,16 +202,9 @@ export function WideningGapChart({ className = '' }: WideningGapChartProps) {
             ))}
 
             {/* Gap fill area */}
-            {animationProgress > 0 && (
+            {fillPath && (
               <path
-                d={`${leadersPath} ${laggardsPath
-                  .split(' ')
-                  .reverse()
-                  .map((cmd, i) => {
-                    if (i === 0) return cmd.replace('M', 'L')
-                    return cmd
-                  })
-                  .join(' ')} Z`}
+                d={fillPath}
                 fill="url(#gapGradient)"
                 opacity="0.2"
               />

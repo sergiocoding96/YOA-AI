@@ -2,75 +2,15 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Shield, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import yoaLogo from '@/assets/yoa-logo.png'
 
 // YOA Logo Component
 const YOALogo = ({ className = '' }: { className?: string }) => (
-  <svg
-    viewBox="0 0 280 60"
+  <img
+    src={yoaLogo}
+    alt="YOA Insurance Brokers"
     className={className}
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="YOA Insurance Brokers"
-  >
-    <g>
-      <rect
-        x="2"
-        y="2"
-        width="56"
-        height="56"
-        rx="4"
-        stroke="var(--yoa-bright-green)"
-        strokeWidth="3"
-        fill="none"
-      />
-      <path
-        d="M30 48C30 48 18 38 18 28C18 22 22 18 28 18C30 18 32 19 33 20C34 19 36 18 38 18C44 18 48 22 48 28C48 38 36 48 36 48"
-        stroke="var(--yoa-dark-green)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M24 32C24 32 28 28 32 24C36 28 44 20 44 20"
-        stroke="var(--yoa-bright-green)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="30" cy="14" r="3" fill="var(--yoa-dark-green)" />
-    </g>
-    <text
-      x="70"
-      y="42"
-      fontFamily="var(--font-display)"
-      fontSize="36"
-      fontWeight="bold"
-      fill="var(--yoa-dark-green)"
-    >
-      YOA
-    </text>
-    <line x1="145" y1="12" x2="145" y2="48" stroke="var(--yoa-dark-green)" strokeWidth="2" />
-    <text
-      x="155"
-      y="30"
-      fontFamily="var(--font-body)"
-      fontSize="16"
-      fontWeight="600"
-      fill="var(--yoa-bright-green)"
-    >
-      Insurance
-    </text>
-    <text
-      x="155"
-      y="48"
-      fontFamily="var(--font-body)"
-      fontSize="16"
-      fontWeight="600"
-      fill="var(--yoa-bright-green)"
-    >
-      Brokers
-    </text>
-  </svg>
+  />
 )
 
 interface HeaderProps {
@@ -126,23 +66,6 @@ export function Header({ className = '' }: HeaderProps) {
               style={{ color: 'var(--yoa-cool-gray)' }}
             >
               The Opportunity
-            </Link>
-          )}
-          {isHomePage ? (
-            <a
-              href="#solution"
-              className="text-sm font-medium transition-colors hover:text-[var(--yoa-bright-green)]"
-              style={{ color: 'var(--yoa-cool-gray)' }}
-            >
-              Our Approach
-            </a>
-          ) : (
-            <Link
-              to="/#solution"
-              className="text-sm font-medium transition-colors hover:text-[var(--yoa-bright-green)]"
-              style={{ color: 'var(--yoa-cool-gray)' }}
-            >
-              Our Approach
             </Link>
           )}
           <Link
@@ -211,25 +134,6 @@ export function Header({ className = '' }: HeaderProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 The Opportunity
-              </Link>
-            )}
-            {isHomePage ? (
-              <a
-                href="#solution"
-                className="text-sm font-medium py-2 transition-colors hover:text-[var(--yoa-bright-green)]"
-                style={{ color: 'var(--yoa-cool-gray)' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Our Approach
-              </a>
-            ) : (
-              <Link
-                to="/#solution"
-                className="text-sm font-medium py-2 transition-colors hover:text-[var(--yoa-bright-green)]"
-                style={{ color: 'var(--yoa-cool-gray)' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Our Approach
               </Link>
             )}
             <Link

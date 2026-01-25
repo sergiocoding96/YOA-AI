@@ -180,22 +180,13 @@ export function HeroSection({ onCtaClick }: HeroSectionProps) {
           <GlowButton
             size="lg"
             icon={<ArrowRight className="w-5 h-5" />}
-            onClick={onCtaClick}
-            data-testid="hero-cta-button"
-          >
-            See How We Do It
-          </GlowButton>
-
-          <GlowButton
-            variant="secondary"
-            size="lg"
             onClick={() => {
               const promiseSection = document.getElementById('promise')
               promiseSection?.scrollIntoView({ behavior: 'smooth' })
             }}
-            data-testid="hero-secondary-button"
+            data-testid="hero-cta-button"
           >
-            Learn More
+            See How We Do It
           </GlowButton>
         </motion.div>
 

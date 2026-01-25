@@ -51,12 +51,13 @@ function StageCard({ stage, index, isActive, onActivate }: StageCardProps) {
         hover={true}
         glow={true}
         className={`
-          relative h-full cursor-pointer transition-all duration-500
+          relative h-full cursor-pointer transition-all duration-500 flex flex-col
           ${isActive ? 'scale-[1.02] border-[var(--yoa-bright-green)]/50' : ''}
           ${isLastStage ? 'ring-2 ring-[var(--yoa-bright-green)]/30' : ''}
         `}
         style={{
           boxShadow: isActive ? `0 0 30px ${colors.glow}` : 'none',
+          minHeight: '320px',
         }}
         tabIndex={0}
         role="button"
@@ -115,12 +116,12 @@ function StageCard({ stage, index, isActive, onActivate }: StageCardProps) {
         </p>
 
         {/* Description */}
-        <p className="text-sm mb-4 leading-relaxed" style={{ color: 'var(--yoa-cool-gray)' }}>
+        <p className="text-sm mb-4 leading-relaxed flex-grow" style={{ color: 'var(--yoa-cool-gray)' }}>
           {stage.description}
         </p>
 
-        {/* Outcome */}
-        <div className="flex items-center gap-2 pt-3 border-t border-white/10">
+        {/* Outcome - pushed to bottom */}
+        <div className="flex items-center gap-2 pt-3 border-t border-white/10 mt-auto">
           <CheckCircle2
             className="w-4 h-4 flex-shrink-0"
             style={{ color: 'var(--yoa-bright-green)' }}

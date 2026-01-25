@@ -7,8 +7,7 @@ import { RealitySection } from '@/components/reality'
 import { RootCauseSection } from '@/components/root-cause'
 import { SolutionSection } from '@/components/solution'
 import { CaseStudyCards } from '@/components/case-studies'
-import { ROISection } from '@/components/roi'
-import { EngagementSection, CTASection } from '@/components/engagement'
+import { EngagementSection } from '@/components/engagement'
 
 export function HomePage() {
   return (
@@ -37,14 +36,8 @@ export function HomePage() {
         {/* Section 7: Our Work - Case Study Preview Cards */}
         <CaseStudyCards />
 
-        {/* Section 8: ROI Calculator - Business Impact */}
-        <ROISection />
-
-        {/* Section 9: Engagement - How We Work */}
+        {/* Section 8: Engagement - How We Work */}
         <EngagementSection />
-
-        {/* Section 10: Final CTA */}
-        <CTASection />
       </main>
 
       <Footer />

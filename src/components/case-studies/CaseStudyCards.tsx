@@ -9,7 +9,7 @@ interface CaseStudyCard {
   subtitle: string
   description: string
   icon: React.ReactNode
-  status: 'completed' | 'in-progress' | 'proposal'
+  badges: { label: string; color: 'green' | 'accent' | 'purple' }[]
   link?: {
     type: 'external' | 'github'
     url: string
@@ -20,11 +20,11 @@ const caseStudies: CaseStudyCard[] = [
   {
     id: 'leo-ai',
     title: 'Leo AI Agent',
-    subtitle: 'Operations Agent for Insurance Teams',
+    subtitle: 'Operations Agent for Food Distribution',
     description:
-      'Operations agent that handles policy queries and claims support, freeing up senior staff time.',
+      'Invoice automation, order management via WhatsApp/Telegram, and on-demand business intelligence for food importers.',
     icon: <Brain className="w-6 h-6" />,
-    status: 'in-progress',
+    badges: [{ label: 'AI Agent', color: 'green' }],
     link: {
       type: 'external',
       url: 'https://leo-ai-proposal.vercel.app/',
@@ -37,7 +37,7 @@ const caseStudies: CaseStudyCard[] = [
     description:
       'Helping competitive athletes build mental resilience through structured attribution exercises.',
     icon: <Target className="w-6 h-6" />,
-    status: 'in-progress',
+    badges: [{ label: 'Tool Development', color: 'accent' }],
     link: {
       type: 'github',
       url: 'https://github.com/sergiocoding96/tennis-attribution-trainer',
@@ -50,41 +50,47 @@ const caseStudies: CaseStudyCard[] = [
     description:
       '+40% productivity through custom platform. Coaches now 3x more efficient in off-court tasks.',
     icon: <GraduationCap className="w-6 h-6" />,
-    status: 'in-progress',
+    badges: [
+      { label: 'Tool Development', color: 'accent' },
+      { label: 'AI Training', color: 'purple' },
+    ],
   },
 ]
 
-function StatusBadge({ status }: { status: CaseStudyCard['status'] }) {
-  const config = {
-    completed: {
-      label: 'Completed',
+function BadgeList({ badges }: { badges: CaseStudyCard['badges'] }) {
+  const colorConfig = {
+    green: {
       bg: 'rgba(132, 189, 0, 0.15)',
       border: 'rgba(132, 189, 0, 0.3)',
       color: 'var(--yoa-bright-green)',
     },
-    'in-progress': {
-      label: 'In Progress',
+    accent: {
       bg: 'rgba(0, 168, 107, 0.15)',
       border: 'rgba(0, 168, 107, 0.3)',
       color: 'var(--yoa-accent)',
     },
-    proposal: {
-      label: 'Proposal',
-      bg: 'rgba(162, 170, 173, 0.15)',
-      border: 'rgba(162, 170, 173, 0.3)',
-      color: 'var(--yoa-cool-gray)',
+    purple: {
+      bg: 'rgba(139, 92, 246, 0.15)',
+      border: 'rgba(139, 92, 246, 0.3)',
+      color: '#a78bfa',
     },
   }
 
-  const { label, bg, border, color } = config[status]
-
   return (
-    <span
-      className="inline-block px-2 py-0.5 rounded-full text-xs font-medium"
-      style={{ backgroundColor: bg, border: `1px solid ${border}`, color }}
-    >
-      {label}
-    </span>
+    <div className="flex flex-wrap gap-1">
+      {badges.map((badge, i) => {
+        const { bg, border, color } = colorConfig[badge.color]
+        return (
+          <span
+            key={i}
+            className="inline-block px-2 py-0.5 rounded-full text-xs font-medium"
+            style={{ backgroundColor: bg, border: `1px solid ${border}`, color }}
+          >
+            {badge.label}
+          </span>
+        )
+      })}
+    </div>
   )
 }
 
@@ -108,7 +114,7 @@ function CaseStudyPreviewCard({ study, index }: { study: CaseStudyCard; index: n
           >
             <span style={{ color: 'var(--yoa-bright-green)' }}>{study.icon}</span>
           </div>
-          <StatusBadge status={study.status} />
+          <BadgeList badges={study.badges} />
         </div>
 
         {/* Content */}
