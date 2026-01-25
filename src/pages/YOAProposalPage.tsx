@@ -153,7 +153,9 @@ export function YOAProposalPage() {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
-                  href="#"
+                  href="https://calendly.com/pedicel-marketing"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
                   style={{
                     background: 'linear-gradient(135deg, var(--yoa-dark-green), var(--yoa-accent))',
