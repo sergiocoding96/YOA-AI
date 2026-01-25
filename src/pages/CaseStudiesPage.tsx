@@ -39,14 +39,14 @@ const caseStudies: CaseStudy[] = [
     title: 'Leo AI Agent',
     subtitle: 'AI-Powered Insurance Assistant',
     description:
-      'An intelligent conversational agent designed to assist insurance professionals with policy queries, coverage verification, and client communication. Built with modern AI capabilities for natural language understanding.',
+      'Leo is a conversational AI agent built for insurance professionals. It understands complex policy questions, verifies coverage details instantly, and helps brokers communicate more effectively with clients. Designed to reduce the time spent searching through policy documents from minutes to seconds.',
     type: 'AI Agent Development',
     status: 'in-progress',
     features: [
-      'Natural language policy queries',
-      'Coverage verification assistant',
-      'Client communication support',
-      'Knowledge base integration',
+      'Instant policy document search & retrieval',
+      'Natural language coverage verification',
+      'Client-ready response generation',
+      'Multi-policy comparison capabilities',
     ],
     icon: <Brain className="w-6 h-6" />,
     link: {
@@ -61,14 +61,14 @@ const caseStudies: CaseStudy[] = [
     title: 'Tennis Attribution Trainer',
     subtitle: 'Sports Psychology Innovation',
     description:
-      'An innovative application for sports psychology teams to help athletes develop healthy attribution patterns. Uses structured exercises and real-time feedback to improve mental performance.',
+      'A specialized tool designed in collaboration with sports psychologists to help competitive tennis players develop healthier attribution patterns. Athletes learn to attribute wins and losses to controllable factors, building mental resilience and reducing performance anxiety.',
     type: 'Sports Psychology Tool',
     status: 'in-progress',
     features: [
-      'Attribution pattern assessment',
-      'Guided mental training exercises',
-      'Progress tracking and analytics',
-      'Coach collaboration features',
+      'Pre/post-match attribution exercises',
+      'Personalized mental skills training',
+      'Progress visualization & insights',
+      'Psychologist dashboard for monitoring',
     ],
     icon: <Target className="w-6 h-6" />,
     link: {
@@ -80,16 +80,16 @@ const caseStudies: CaseStudy[] = [
   {
     id: 'tennis-academy',
     title: 'International Tennis Academy Platform',
-    subtitle: 'Process Mapping & Custom Platform',
+    subtitle: 'End-to-End Digital Transformation',
     description:
-      'Comprehensive digital transformation project for an international tennis academy. Includes process mapping, custom platform development, and AI training for key employees on best practices and workflow tools.',
+      'A complete operational overhaul for a prestigious international tennis academy. We mapped every process from student enrollment to tournament scheduling, built a custom management platform, and trained staff on AI tools to streamline daily operations.',
     type: 'Digital Transformation',
     status: 'in-progress',
     features: [
-      'End-to-end process mapping',
-      'Custom management platform',
-      'AI best practices training',
-      'Workflow optimization consulting',
+      'Full operational process mapping (SIPOC)',
+      'Custom scheduling & management platform',
+      'Staff AI training program',
+      'Automated communication workflows',
     ],
     icon: <GraduationCap className="w-6 h-6" />,
   },

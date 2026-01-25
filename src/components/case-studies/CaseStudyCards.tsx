@@ -22,7 +22,7 @@ const caseStudies: CaseStudyCard[] = [
     title: 'Leo AI Agent',
     subtitle: 'AI-Powered Insurance Assistant',
     description:
-      'An intelligent conversational agent for insurance professionals with policy queries and coverage verification.',
+      'Conversational AI that helps insurance brokers find policy information in seconds, not minutes.',
     icon: <Brain className="w-6 h-6" />,
     status: 'in-progress',
     link: {
@@ -35,7 +35,7 @@ const caseStudies: CaseStudyCard[] = [
     title: 'Tennis Attribution Trainer',
     subtitle: 'Sports Psychology Innovation',
     description:
-      'Application for sports psychology teams to help athletes develop healthy attribution patterns.',
+      'Helping competitive athletes build mental resilience through structured attribution exercises.',
     icon: <Target className="w-6 h-6" />,
     status: 'in-progress',
     link: {
@@ -46,9 +46,9 @@ const caseStudies: CaseStudyCard[] = [
   {
     id: 'tennis-academy',
     title: 'Tennis Academy Platform',
-    subtitle: 'Process Mapping & Digital Transformation',
+    subtitle: 'End-to-End Digital Transformation',
     description:
-      'Comprehensive digital transformation including process mapping, custom platform, and AI training.',
+      'Process mapping, custom platform, and AI training for a prestigious international academy.',
     icon: <GraduationCap className="w-6 h-6" />,
     status: 'in-progress',
   },
