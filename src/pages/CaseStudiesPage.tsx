@@ -31,22 +31,26 @@ interface CaseStudy {
     label: string
   }
   hasVideo?: boolean
+  exampleLink?: {
+    url: string
+    label: string
+  }
 }
 
 const caseStudies: CaseStudy[] = [
   {
     id: 'leo-ai',
     title: 'Leo AI Agent',
-    subtitle: 'AI-Powered Insurance Assistant',
+    subtitle: 'Operations Agent for Insurance Teams',
     description:
-      'Leo is a conversational AI agent built for insurance professionals. It understands complex policy questions, verifies coverage details instantly, and helps brokers communicate more effectively with clients. Designed to reduce the time spent searching through policy documents from minutes to seconds.',
-    type: 'AI Agent Development',
+      'Leo is an operations agent purpose-built for insurance teams. It handles complex policy queries, verifies coverage details in seconds, and supports claims processing workflows. Designed to free up senior staff time by answering the questions that interrupt their day.',
+    type: 'AI Operations Agent',
     status: 'in-progress',
     features: [
-      'Instant policy document search & retrieval',
-      'Natural language coverage verification',
-      'Client-ready response generation',
-      'Multi-policy comparison capabilities',
+      'Instant policy coverage verification',
+      'Claims documentation guidance',
+      'Natural language query interface',
+      'Senior staff time recovery',
     ],
     icon: <Brain className="w-6 h-6" />,
     link: {
@@ -80,18 +84,22 @@ const caseStudies: CaseStudy[] = [
   {
     id: 'tennis-academy',
     title: 'International Tennis Academy Platform',
-    subtitle: 'End-to-End Digital Transformation',
+    subtitle: 'Process Mapping, Platform & AI Training',
     description:
-      'A complete operational overhaul for a prestigious international tennis academy. We mapped every process from student enrollment to tournament scheduling, built a custom management platform, and trained staff on AI tools to streamline daily operations.',
+      'Complete digital transformation for an international tennis academy. We mapped all operational workflows, designed a custom platform architecture that increased productivity by 40%, and delivered hands-on AI training to coaching staff — enabling 3x efficiency in off-court tasks.',
     type: 'Digital Transformation',
     status: 'in-progress',
     features: [
-      'Full operational process mapping (SIPOC)',
-      'Custom scheduling & management platform',
-      'Staff AI training program',
-      'Automated communication workflows',
+      'End-to-end process mapping of academy workflows',
+      'Custom platform & automation (+40% productivity)',
+      'Coach AI training (3x efficiency in off-court tasks)',
+      'Non-technical staff now creating AI tools independently',
     ],
     icon: <GraduationCap className="w-6 h-6" />,
+    exampleLink: {
+      url: 'https://claude.ai/public/artifacts/97aedb62-4313-4411-afcf-9bec7a92cdc4',
+      label: 'See example created by trained staff',
+    },
   },
 ]
 
@@ -249,7 +257,25 @@ function CaseStudyDetail({ study, index }: { study: CaseStudy; index: number }) 
             </a>
           )}
 
-          {!study.link && (
+          {/* Example Link for showcasing work */}
+          {study.exampleLink && (
+            <a
+              href={study.exampleLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium transition-all duration-300 hover:scale-[1.02] mb-3"
+              style={{
+                backgroundColor: 'rgba(132, 189, 0, 0.1)',
+                border: '1px solid rgba(132, 189, 0, 0.3)',
+                color: 'var(--yoa-bright-green)',
+              }}
+            >
+              <Sparkles className="w-4 h-4" />
+              {study.exampleLink.label}
+            </a>
+          )}
+
+          {!study.link && !study.exampleLink && (
             <div
               className="text-center py-3 rounded-xl text-sm"
               style={{

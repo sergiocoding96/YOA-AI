@@ -3,6 +3,7 @@ import { Section, SectionHeading, GlassCard } from '@/components/shared'
 import { caseStudyContent } from '@/data/content'
 import { yoaProfile } from '@/data/workflows'
 import { WorkflowAccordion } from './WorkflowAccordion'
+import { WorkflowBenefits } from './WorkflowBenefits'
 import { SystemCapabilities } from './SystemCapabilities'
 import { RealWorldExample } from './RealWorldExample'
 import { Award, Building2, Users } from 'lucide-react'
@@ -138,7 +139,10 @@ export function CaseStudySection() {
         />
       </motion.div>
 
-      {/* Workflow Accordion */}
+      {/* Workflow Benefits - Problem → Solution → Benefit cards */}
+      <WorkflowBenefits />
+
+      {/* Workflow Accordion - Detailed Process View */}
       <motion.div
         className="mb-16"
         initial={{ opacity: 0, y: 20 }}
@@ -147,7 +151,7 @@ export function CaseStudySection() {
         transition={{ duration: 0.5, delay: 0.4 }}
       >
         <h3 className="text-xl font-semibold text-white mb-2" style={{ textAlign: 'center' }}>
-          {caseStudyContent.workflowsTag}
+          Detailed Process View
         </h3>
         <p className="text-center mb-8" style={{ color: 'var(--yoa-cool-gray)' }}>
           Click on any workflow to explore its steps, bottlenecks, and AI solutions.

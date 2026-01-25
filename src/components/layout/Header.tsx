@@ -152,23 +152,13 @@ export function Header({ className = '' }: HeaderProps) {
           >
             Our Work
           </Link>
-          {isHomePage ? (
-            <a
-              href="#roi"
-              className="text-sm font-medium transition-colors hover:text-[var(--yoa-bright-green)]"
-              style={{ color: 'var(--yoa-cool-gray)' }}
-            >
-              ROI Calculator
-            </a>
-          ) : (
-            <Link
-              to="/#roi"
-              className="text-sm font-medium transition-colors hover:text-[var(--yoa-bright-green)]"
-              style={{ color: 'var(--yoa-cool-gray)' }}
-            >
-              ROI Calculator
-            </Link>
-          )}
+          <Link
+            to="/yoa-proposal"
+            className="text-sm font-medium transition-colors hover:text-[var(--yoa-bright-green)]"
+            style={{ color: location.pathname === '/yoa-proposal' ? 'var(--yoa-bright-green)' : 'var(--yoa-cool-gray)' }}
+          >
+            YOA Proposal
+          </Link>
         </nav>
 
         {/* Badge */}
@@ -250,25 +240,14 @@ export function Header({ className = '' }: HeaderProps) {
             >
               Our Work
             </Link>
-            {isHomePage ? (
-              <a
-                href="#roi"
-                className="text-sm font-medium py-2 transition-colors hover:text-[var(--yoa-bright-green)]"
-                style={{ color: 'var(--yoa-cool-gray)' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                ROI Calculator
-              </a>
-            ) : (
-              <Link
-                to="/#roi"
-                className="text-sm font-medium py-2 transition-colors hover:text-[var(--yoa-bright-green)]"
-                style={{ color: 'var(--yoa-cool-gray)' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                ROI Calculator
-              </Link>
-            )}
+            <Link
+              to="/yoa-proposal"
+              className="text-sm font-medium py-2 transition-colors hover:text-[var(--yoa-bright-green)]"
+              style={{ color: location.pathname === '/yoa-proposal' ? 'var(--yoa-bright-green)' : 'var(--yoa-cool-gray)' }}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              YOA Proposal
+            </Link>
           </div>
         </motion.nav>
       )}

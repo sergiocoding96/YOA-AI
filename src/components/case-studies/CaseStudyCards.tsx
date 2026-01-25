@@ -20,9 +20,9 @@ const caseStudies: CaseStudyCard[] = [
   {
     id: 'leo-ai',
     title: 'Leo AI Agent',
-    subtitle: 'AI-Powered Insurance Assistant',
+    subtitle: 'Operations Agent for Insurance Teams',
     description:
-      'Conversational AI that helps insurance brokers find policy information in seconds, not minutes.',
+      'Operations agent that handles policy queries and claims support, freeing up senior staff time.',
     icon: <Brain className="w-6 h-6" />,
     status: 'in-progress',
     link: {
@@ -46,9 +46,9 @@ const caseStudies: CaseStudyCard[] = [
   {
     id: 'tennis-academy',
     title: 'Tennis Academy Platform',
-    subtitle: 'End-to-End Digital Transformation',
+    subtitle: 'Process Mapping, Platform & AI Training',
     description:
-      'Process mapping, custom platform, and AI training for a prestigious international academy.',
+      '+40% productivity through custom platform. Coaches now 3x more efficient in off-court tasks.',
     icon: <GraduationCap className="w-6 h-6" />,
     status: 'in-progress',
   },
