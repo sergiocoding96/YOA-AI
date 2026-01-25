@@ -11,6 +11,8 @@ import {
   ArrowRight,
   TrendingDown,
   Zap,
+  DollarSign,
+  TrendingUp,
 } from 'lucide-react'
 
 interface WorkflowComparisonData {
@@ -24,6 +26,15 @@ interface WorkflowComparisonData {
     timeSaved: string
     stepsReduced: string
     queriesReduced?: string
+  }
+  // Merged from WorkflowBenefits
+  pain: string
+  solution: string
+  benefit: string
+  // Annual impact metrics
+  annualMetrics?: {
+    hoursSaved: string
+    valueSaved: string
   }
 }
 
@@ -52,6 +63,13 @@ const workflowData: WorkflowComparisonData[] = [
       timeSaved: '60%',
       stepsReduced: '6 → 5',
     },
+    pain: 'Manual comparison of policy options across insurers',
+    solution: 'Instant coverage comparisons & policy wording analysis',
+    benefit: 'Faster client recommendations, better coverage matching',
+    annualMetrics: {
+      hoursSaved: '170 hrs',
+      valueSaved: '₦850,000',
+    },
   },
   {
     id: 'premium-payment',
@@ -78,6 +96,13 @@ const workflowData: WorkflowComparisonData[] = [
       timeSaved: '50%',
       stepsReduced: '7 → 5',
     },
+    pain: 'Manual tracking of payment status and policy activation',
+    solution: 'Automated status tracking, payment confirmations, deadline alerts',
+    benefit: 'Reduce administrative overhead, prevent missed deadlines',
+    annualMetrics: {
+      hoursSaved: '140 hrs',
+      valueSaved: '₦700,000',
+    },
   },
   {
     id: 'policy-review',
@@ -103,6 +128,13 @@ const workflowData: WorkflowComparisonData[] = [
     metrics: {
       timeSaved: '60%',
       stepsReduced: '7 → 5',
+    },
+    pain: 'Missing annual reviews, coverage gaps go unnoticed',
+    solution: 'Automated review reminders & coverage gap analysis',
+    benefit: 'Proactive client service, reduced under-insurance risk',
+    annualMetrics: {
+      hoursSaved: '170 hrs',
+      valueSaved: '₦850,000',
     },
   },
   {
@@ -143,6 +175,13 @@ const workflowData: WorkflowComparisonData[] = [
       stepsReduced: '15 → 9',
       queriesReduced: '80%',
     },
+    pain: '15-20 min per coverage query, Loss Adjusters reduce claims',
+    solution: 'Coverage verification, documentation checklist, negotiation support with precedent lookup',
+    benefit: 'Stronger client advocacy, faster settlements',
+    annualMetrics: {
+      hoursSaved: '425 hrs',
+      valueSaved: '₦2.1M',
+    },
   },
   {
     id: 'health-claims',
@@ -170,6 +209,13 @@ const workflowData: WorkflowComparisonData[] = [
     metrics: {
       timeSaved: '60%',
       stepsReduced: '8 → 6',
+    },
+    pain: "Staff don't know policy limits instantly",
+    solution: 'Instant policy limit lookup & document checklist',
+    benefit: 'Faster claims, better guidance on out-of-pocket costs',
+    annualMetrics: {
+      hoursSaved: '170 hrs',
+      valueSaved: '₦850,000',
     },
   },
 ]
@@ -387,6 +433,46 @@ export function WorkflowComparison() {
               </GlassCard>
             )}
           </div>
+
+          {/* Annual Impact */}
+          {currentWorkflow.annualMetrics && (
+            <div className="mt-6">
+              <div className="text-center mb-4">
+                <span
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium"
+                  style={{
+                    backgroundColor: 'rgba(132, 189, 0, 0.1)',
+                    border: '1px solid rgba(132, 189, 0, 0.3)',
+                    color: 'var(--yoa-bright-green)',
+                  }}
+                >
+                  <TrendingUp className="w-3 h-3" />
+                  Annual Impact
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <GlassCard padding="md" className="text-center">
+                  <Clock className="w-6 h-6 mx-auto mb-2" style={{ color: 'var(--yoa-accent)' }} />
+                  <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+                    {currentWorkflow.annualMetrics.hoursSaved}
+                  </div>
+                  <div className="text-xs" style={{ color: 'var(--yoa-cool-gray)' }}>
+                    Hours Saved/Year
+                  </div>
+                </GlassCard>
+
+                <GlassCard padding="md" className="text-center">
+                  <DollarSign className="w-6 h-6 mx-auto mb-2" style={{ color: 'var(--yoa-bright-green)' }} />
+                  <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+                    {currentWorkflow.annualMetrics.valueSaved}
+                  </div>
+                  <div className="text-xs" style={{ color: 'var(--yoa-cool-gray)' }}>
+                    Annual Value
+                  </div>
+                </GlassCard>
+              </div>
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>

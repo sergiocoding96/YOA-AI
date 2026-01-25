@@ -1,19 +1,17 @@
 import { motion } from 'framer-motion'
 import { Section, SectionHeading, GlassCard } from '@/components/shared'
-import { caseStudyContent } from '@/data/content'
 import { yoaProfile } from '@/data/workflows'
 import { WorkflowAccordion } from './WorkflowAccordion'
-import { WorkflowBenefits } from './WorkflowBenefits'
 import { SystemCapabilities } from './SystemCapabilities'
 import { RealWorldExample } from './RealWorldExample'
-import { Award, Building2, Users } from 'lucide-react'
+import { FileText, Building2, Users, Clock, DollarSign } from 'lucide-react'
 
 export function CaseStudySection() {
   return (
-    <Section id="case-study" tag={caseStudyContent.sectionTag}>
+    <Section id="case-study" tag="Case Study">
       {/* Section Intro */}
-      <SectionHeading subtitle={caseStudyContent.intro}>
-        {caseStudyContent.workflowsHeadline}
+      <SectionHeading subtitle="Workflow optimization designed for maximum quality and efficiency">
+        YOA Insurance Brokers
       </SectionHeading>
 
       {/* YOA Profile Card */}
@@ -39,27 +37,30 @@ export function CaseStudySection() {
           <div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
             style={{
-              backgroundColor: 'rgba(0,168,107,0.1)',
-              border: '1px solid rgba(0,168,107,0.2)',
+              backgroundColor: 'rgba(132,189,0,0.1)',
+              border: '1px solid rgba(132,189,0,0.2)',
             }}
           >
-            <Award className="w-4 h-4" style={{ color: 'var(--yoa-accent)' }} />
-            <span className="text-sm font-medium" style={{ color: 'var(--yoa-accent)' }}>
-              {yoaProfile.distinction}
+            <FileText className="w-4 h-4" style={{ color: 'var(--yoa-bright-green)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--yoa-bright-green)' }}>
+              Demo Workflow Mapping & Solution
             </span>
           </div>
 
           {/* Quick Stats Row */}
           <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-            <div>
-              <div className="text-2xl font-bold mb-1" style={{ color: 'var(--yoa-bright-green)' }}>
-                {yoaProfile.entities.length}
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-1 mb-1">
+                <Clock className="w-4 h-4" style={{ color: 'var(--yoa-bright-green)' }} />
+                <span className="text-2xl font-bold" style={{ color: 'var(--yoa-bright-green)' }}>
+                  1,415
+                </span>
               </div>
               <div className="text-xs" style={{ color: 'var(--yoa-cool-gray)' }}>
-                Business Entities
+                Hours Saved/Year
               </div>
             </div>
-            <div>
+            <div className="text-center">
               <div className="text-2xl font-bold mb-1" style={{ color: 'var(--yoa-bright-green)' }}>
                 5
               </div>
@@ -67,12 +68,15 @@ export function CaseStudySection() {
                 Workflows Mapped
               </div>
             </div>
-            <div>
-              <div className="text-2xl font-bold mb-1" style={{ color: 'var(--yoa-bright-green)' }}>
-                {yoaProfile.leadership.length}
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-1 mb-1">
+                <DollarSign className="w-4 h-4" style={{ color: 'var(--yoa-bright-green)' }} />
+                <span className="text-2xl font-bold" style={{ color: 'var(--yoa-bright-green)' }}>
+                  ₦7M+
+                </span>
               </div>
               <div className="text-xs" style={{ color: 'var(--yoa-cool-gray)' }}>
-                Leadership Team
+                Annual Value
               </div>
             </div>
           </div>
@@ -132,15 +136,12 @@ export function CaseStudySection() {
           }
           color="green"
           items={[
-            'Knowledge Bank with policy wordings',
-            'Natural language chat interface',
-            'Source citations and confidence scoring',
+            'Streamlined workflows with fewer steps',
+            'AI-powered coverage verification & documentation',
+            'Faster processing with automated alerts',
           ]}
         />
       </motion.div>
-
-      {/* Workflow Benefits - Problem → Solution → Benefit cards */}
-      <WorkflowBenefits />
 
       {/* Workflow Accordion - Detailed Process View */}
       <motion.div
