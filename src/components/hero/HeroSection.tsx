@@ -3,11 +3,7 @@ import { useRef } from 'react'
 import { GlowButton } from '@/components/shared'
 import { ChevronDown, ArrowRight } from 'lucide-react'
 
-interface HeroSectionProps {
-  onCtaClick?: () => void
-}
-
-export function HeroSection({ onCtaClick }: HeroSectionProps) {
+export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
