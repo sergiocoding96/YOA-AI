@@ -8,9 +8,9 @@ interface LiveCostCounterProps {
   className?: string
 }
 
-// Calculate per-second rate: 11,800,000 / (365 * 24 * 3600) = ~0.374/second
-const ANNUAL_TOTAL = 11800000
-const PER_SECOND_RATE = ANNUAL_TOTAL / (365 * 24 * 3600) // ~0.374
+// Calculate per-second rate: 28,800,000 / (365 * 24 * 3600) = ~0.913/second
+const ANNUAL_TOTAL = 28800000
+const PER_SECOND_RATE = ANNUAL_TOTAL / (365 * 24 * 3600) // ~0.913
 
 export function LiveCostCounter({ className = '' }: LiveCostCounterProps) {
   const [currentValue, setCurrentValue] = useState(0)

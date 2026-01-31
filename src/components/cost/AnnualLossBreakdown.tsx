@@ -15,29 +15,29 @@ interface BreakdownItem {
 const breakdownData: BreakdownItem[] = [
   {
     name: 'Senior Staff Interruptions',
-    annual: 4032000,
-    percentage: 34.2,
+    annual: 12300000,
+    percentage: 42.7,
     description: '10-15 queries/day at 10 min each',
     color: 'var(--yoa-dark-green)',
   },
   {
     name: 'Information Retrieval Time',
-    annual: 4233600,
-    percentage: 35.9,
+    annual: 7300000,
+    percentage: 25.3,
     description: '35% of workday searching',
     color: 'var(--yoa-bright-green)',
   },
   {
     name: 'Delayed Claims Processing',
-    annual: 2534400,
-    percentage: 21.5,
+    annual: 5400000,
+    percentage: 18.8,
     description: 'Slower throughput, client waiting',
     color: 'var(--yoa-accent)',
   },
   {
     name: 'Knowledge Loss Risk',
-    annual: 1000000,
-    percentage: 8.5,
+    annual: 3800000,
+    percentage: 13.2,
     description: 'When experienced staff leave',
     color: 'var(--yoa-cool-gray)',
   },
@@ -158,7 +158,7 @@ export function AnnualLossBreakdown({ className = '' }: AnnualLossBreakdownProps
             className="text-2xl font-bold glow-text"
             style={{ color: 'var(--yoa-bright-green)' }}
           >
-            {formatNaira(11800000)}
+            {formatNaira(28800000)}
           </span>
         </motion.div>
 

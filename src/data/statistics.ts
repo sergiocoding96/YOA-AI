@@ -98,33 +98,33 @@ export const adoptionStatsRow: Statistic[] = [
 
 // Section 2: The Cost (YOA-Specific)
 export const costBreakdown = {
-  totalAnnual: 11800000, // ₦11.8 million
-  perDay: 47200,
-  perHour: 5900,
-  perMinute: 98,
-  perSecond: 1.63,
+  totalAnnual: 28800000, // ₦28.8 million
+  perDay: 115200,
+  perHour: 14400,
+  perMinute: 240,
+  perSecond: 4,
   categories: [
     {
       name: 'Senior Staff Interruptions',
-      annual: 2600000,
+      annual: 12300000,
       description: '10-15 queries/day at 10 min each',
       color: '#007B5F',
     },
     {
       name: 'Information Retrieval Time',
-      annual: 4200000,
+      annual: 7300000,
       description: '35% of workday searching',
       color: '#84BD00',
     },
     {
       name: 'Delayed Claims Processing',
-      annual: 3000000,
+      annual: 5400000,
       description: 'Slower throughput, client waiting',
       color: '#00A86B',
     },
     {
       name: 'Knowledge Loss Risk',
-      annual: 2000000,
+      annual: 3800000,
       description: 'When experienced staff leave',
       color: '#A2AAAD',
     },

@@ -13,7 +13,7 @@ export function CostSection({ className = '' }: CostSectionProps) {
     <Section id="cost" tag="The Hidden Cost" tagColor="accent" className={className}>
       {/* Headline */}
       <SectionHeading centered={true}>
-        YOA is leaving over <span className="text-gradient">₦11 million</span> on the table every
+        YOA is leaving over <span className="text-gradient">₦28.8 million</span> on the table every
         year
       </SectionHeading>
 
@@ -79,7 +79,7 @@ export function CostSection({ className = '' }: CostSectionProps) {
         <p className="text-sm uppercase tracking-wider" style={{ color: 'var(--yoa-cool-gray)' }}>
           Every minute of inaction costs{' '}
           <span className="font-semibold" style={{ color: 'var(--yoa-bright-green)' }}>
-            ₦98
+            ₦240
           </span>
         </p>
       </motion.div>
